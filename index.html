@@ -1,237 +1,573 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rajat Sahdev – Business Analyst Portfolio (Draft)</title>
-<meta name="description" content="Rajat Sahdev, MBA student in Business Analysis and Finance. Python, Excel, Power BI, SQL, Tableau.">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F5F8F6;--ink:#161A1D;--card:#2A2E31;--card2:#202427;--text:#C9D1D6;--muted:#7C878F;--o:#FF5A1F;--line:#D9E0DC;
---mono:"JetBrains Mono",Consolas,monospace;--sans:"Space Grotesk","Segoe UI",Arial,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--o);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono)}
-.tag{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
-nav{position:sticky;top:0;z-index:9;background:rgba(245,248,246,.95);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:20px;overflow-x:auto}
-nav b{font:700 15px var(--mono);white-space:nowrap}
-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
-nav a{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap}
-nav a:hover{color:var(--o)}
-.hero{padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-h1{font:700 clamp(2.6rem,7vw,4.4rem)/1 var(--sans);margin:12px 0 18px;letter-spacing:-.02em;text-transform:uppercase}
-.sub{font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}
-.hero p.lead{color:#4A5560;max-width:46ch;margin:0 0 26px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border:2px solid var(--o);display:inline-block}
-.btn.fill{background:var(--o);color:#fff}
-.btn.line{color:var(--o)}
-.stats{display:flex;gap:36px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.stats b{display:block;font:700 2rem/1 var(--mono);color:var(--o)}
-.stats span{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.idwrap{position:relative;padding:18px}
-.id{background:var(--card);color:var(--text);border-radius:6px;padding:28px 26px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.photo{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;border:4px solid var(--o);background:#3A3F43;position:relative;overflow:hidden;display:grid;place-items:center;font:700 2rem var(--mono);color:var(--o)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.id h2{font:700 1.1rem var(--sans);margin:0 0 8px;color:#fff;text-transform:uppercase}
-.pill{display:inline-block;border:1px solid var(--o);color:var(--o);font:500 11px var(--mono);letter-spacing:.1em;padding:3px 10px;text-transform:uppercase}
-.id .role{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:10px 0 18px;color:var(--muted)}
-.id dl{margin:0;border-top:1px solid #454B50;padding-top:14px;text-align:left;font:400 11px var(--mono)}
-.id dl div{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
-.id dt{color:var(--muted)}.id dd{margin:0;color:#fff;font-weight:700;text-align:right}
-.id dd.open{color:var(--o)}
-.badge{position:absolute;background:var(--card2);color:#fff;font:700 10px var(--mono);letter-spacing:.08em;padding:7px 11px;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.25);text-transform:uppercase}
-.badge i{color:var(--o);font-style:normal;margin-right:6px}
-.b1{top:0;left:0}.b2{top:70px;right:0}.b3{bottom:56px;left:0}.b4{bottom:14px;right:8px}
-.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.ticker div{display:inline-block;animation:slide 32s linear infinite}
-.ticker span{margin:0 18px}.ticker em{color:var(--o);font-style:normal}
-@keyframes slide{to{transform:translateX(-50%)}}
-section{padding:72px 0}
-h2.sec{font:700 clamp(2rem,5vw,2.8rem)/1.1 var(--sans);text-transform:uppercase;margin:8px 0 12px}
-.intro{color:#4A5560;max-width:56ch;margin:0 0 32px}
-.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
-.dark{background:var(--card);color:var(--text);border-radius:6px;padding:26px;margin-bottom:24px}
-.dark h3{font:700 1.15rem var(--sans);color:#fff;margin:0 0 14px}
-.dark h3.m{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
-.dark p{margin:0 0 12px;font-size:15px}
-.dark ul.ck{list-style:none;padding:14px 0 0;margin:14px 0 0;border-top:1px solid #454B50}
-.dark ul.ck li{padding-left:24px;position:relative;font-size:14px;margin-bottom:8px;color:#E6EBEE}
-.dark ul.ck li:before{content:"✓";position:absolute;left:0;color:var(--o);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.chips li{background:var(--card2);border:1px solid #454B50;color:#E6EBEE;font:500 11px var(--mono);padding:6px 11px;border-radius:3px}
-.job{display:grid;grid-template-columns:160px 1fr;gap:24px}
-.job .when{font:500 12px var(--mono);color:var(--o);letter-spacing:.08em;padding-top:26px}
-.proj header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.proj header span{font:500 12px var(--mono);color:var(--o)}
-.proj h4{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--o);margin:18px 0 6px}
-.proj ul.pl{margin:0;padding-left:18px;font-size:15px}
-.proj .chips{margin-top:18px}
-.proj a.lnk{display:inline-block;margin-top:18px;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--o)}
-.certs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.certs .dark{margin:0}
-.certs span{display:block;font:400 11px var(--mono);color:var(--muted);margin-top:4px}
-.certs b{color:#fff}
-.contact .btns{margin-top:8px}
-footer{background:var(--ink);color:var(--muted);padding:26px 0;font:400 12px var(--mono);letter-spacing:.06em}
-@media (max-width:820px){
- .hero .wrap,.grid2,.job,.certs{grid-template-columns:1fr}
- .job{gap:0}.job .when{padding:0 0 8px}
- .stats{gap:22px}
-}
-@media (prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<nav aria-label="Main"><div class="wrap">
-<b>RS.</b>
-<ul><li><a href="#overview">Overview</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#certs">Certifications</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
-</div></nav>
 
-<header class="hero"><div class="wrap">
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container":"#191f30","surface-variant":"#2f3446","on-error-container":"#ffdad6","on-secondary-fixed-variant":"#463a8c","inverse-on-surface":"#2a3041","on-surface":"#dde2f9","error-container":"#93000a","on-secondary":"#2f2175","surface-tint":"#a8c8ff","secondary-container":"#493c8f","primary-fixed-dim":"#a8c8ff","on-tertiary-fixed-variant":"#004c69","on-primary":"#003061","on-tertiary":"#00354a","secondary":"#c8bfff","surface-container-lowest":"#080e1d","on-background":"#dde2f9","surface-bright":"#33394a","background":"#0d1323","tertiary-fixed":"#c4e7ff","on-secondary-fixed":"#1a0360","primary":"#a8c8ff","primary-container":"#6ea8fe","on-error":"#690005","secondary-fixed":"#e5deff","tertiary":"#7bd0ff","on-surface-variant":"#c2c6d3","outline-variant":"#424751","tertiary-fixed-dim":"#7bd0ff","on-primary-container":"#003c76","on-primary-fixed-variant":"#004689","inverse-surface":"#dde2f9","on-secondary-container":"#baaeff","on-primary-fixed":"#001b3c","error":"#ffb4ab","surface-container-low":"#151b2b","on-tertiary-fixed":"#001e2c","on-tertiary-container":"#00415a","surface-dim":"#0d1323","primary-fixed":"#d5e3ff","surface-container-high":"#242a3b","outline":"#8c919d","surface":"#0d1323","tertiary-container":"#24b2ed","secondary-fixed-dim":"#c8bfff","inverse-primary":"#115eaf","surface-container-highest":"#2f3446"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"gutter-mobile":"1rem","space-md":"1rem","space-lg":"1.5rem","margin-mobile":"1.25rem",gutter:"1.5rem","space-xl":"2.5rem","space-sm":"0.5rem",margin:"3rem","space-xs":"0.25rem"},fontFamily:{"numeric-metric":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"label-md":["Inter"],"headline-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"]},fontSize:{"numeric-metric":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"display-hero":["56px",{lineHeight:"64px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-lg":["17px",{lineHeight:"28px",fontWeight:"400"}],"body-sm":["13px",{lineHeight:"20px",fontWeight:"400"}],"label-sm":["11px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"600"}],"body-md":["15px",{lineHeight:"24px",fontWeight:"400"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-lg":["30px",{lineHeight:"38px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-xl-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.015em",fontWeight:"600"}],"display-hero-mobile":["38px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-sm":["18px",{lineHeight:"26px",fontWeight:"600"}],"headline-md":["22px",{lineHeight:"30px",fontWeight:"600"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.015em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased relative min-h-screen selection:bg-primary-container selection:text-on-primary-container"><div class="fixed inset-0 pointer-events-none overflow-hidden z-0"><div class="absolute -top-[18%] left-1/2 -translate-x-1/2 w-[720px] h-[480px] bg-primary-container/15 rounded-full blur-[140px]"></div><div class="absolute top-[35%] -left-[15%] w-[540px] h-[540px] bg-secondary-container/20 rounded-full blur-[160px]"></div><div class="absolute bottom-[10%] -right-[15%] w-[600px] h-[600px] bg-tertiary-container/10 rounded-full blur-[150px]"></div></div><header class="fixed top-0 inset-x-0 z-50 flex items-center justify-center pt-space-md pointer-events-none"><div class="h-16 w-full max-w-[1100px] mx-auto px-space-md pointer-events-auto flex items-center justify-between bg-surface-container-lowest/70 backdrop-blur-[20px] rounded-full border border-white/10 shadow-[0_16px_36px_-8px_rgba(0,0,0,0.45),inset_0_1px_1px_0_rgba(255,255,255,0.15)]"><div class="flex items-center gap-space-sm pl-space-xs"><img alt="RS Monogram" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrB8R_-AMBKj1zfHubQMd4L-KTBL35qqxk4i_7o1LUtVYGbyrirQvXc-LjmMc9--UKtbfkbOsSK0AnpRSC0q0QqITp2Z-CubK0AKv48sfy1h4-JVYPohTkzlrZhBxBZ-4pTggLAdNu7nVYQXqViy2a7rJfIWNWivXRPfxsr6M7HV50a_Mr1y07RSrj6Lh4IVr4H9LWLHXSj6CDg9PWCVFbN9cMPkTF66IrM5On-FED1g"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight hidden sm:inline-block">Rajat Sahdev</span></div><nav class="flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm rounded-full shadow-[0_0_16px_rgba(110,168,254,0.3)]"><a aria-current="page" class="px-space-md py-space-xs transition-all bg-primary-container text-on-primary-container font-headline-sm rounded-full shadow-[0_0_16px_rgba(110,168,254,0.3)]" data-path="home" href="#home">Home</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="about" href="#about">About</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="projects" href="#projects">Projects</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="experience" href="#experience">Experience</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="contact" href="#contact">Contact</a></nav><div class="flex items-center pr-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative z-10 w-full pt-16 bg-transparent min-h-[calc(100vh-120px)]"><div class="flex flex-col w-full text-on-surface">
+<!-- Interactive Navigation & Back-to-Top Observer Script -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const links = document.querySelectorAll('header nav a, a[href^="#"]');
+      links.forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
+
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll("header nav a");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 120;
+          if (window.pageYOffset >= sectionTop) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove(
+            "bg-primary-container",
+            "text-on-primary-container",
+            "font-headline-sm",
+            "shadow-[0_0_16px_rgba(110,168,254,0.3)]"
+          );
+          if (link.getAttribute("href") === `#${current}`) {
+            link.classList.add(
+              "bg-primary-container",
+              "text-on-primary-container",
+              "font-headline-sm",
+              "shadow-[0_0_16px_rgba(110,168,254,0.3)]"
+            );
+          }
+        });
+      });
+    });
+  </script>
+<div class="w-full max-w-[1100px] mx-auto px-space-md flex flex-col">
+<!-- 1. HOME (Hero Section) -->
+<section class="min-h-[85vh] flex items-center pt-24 pb-16 relative" id="home">
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<!-- Left Hero Content -->
+<div class="lg:col-span-7 flex flex-col items-start text-left z-10">
+<!-- Glass Status Pill -->
+<div class="inline-flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container/60 backdrop-blur-xl border border-white/10 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wide uppercase">
+              MBA Candidate | Business Analysis &amp; Finance
+            </span>
+</div>
+<!-- Headline -->
+<h1 class="font-display-hero text-display-hero-mobile md:text-display-hero font-bold tracking-tight text-on-surface mt-5 mb-5 leading-tight">
+            Turning data into decisions.
+          </h1>
+<!-- Subtext -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8 leading-relaxed">
+            I'm Rajat Sahdev. I use Python, Excel, and Power BI to find patterns
+            in data and turn them into clear business insights.
+          </p>
+<!-- Buttons CTA -->
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-headline-sm text-headline-sm bg-primary-container hover:bg-primary text-on-primary-container font-semibold transition-all duration-300 shadow-[0_0_24px_rgba(110,168,254,0.3)] hover:scale-[1.02]" href="#projects">
+<span>View Projects</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-headline-sm text-headline-sm bg-surface-container/50 hover:bg-surface-container-high/60 backdrop-blur-md border border-white/15 text-on-surface font-medium transition-all duration-300 hover:border-white/30" href="#contact">
+<span>Contact Me</span>
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+</a>
+</div>
+</div>
+<!-- Right Featured Glass Hero Card -->
+<div class="lg:col-span-5 flex justify-center w-full">
+<div class="w-full max-w-md p-8 rounded-[24px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_16px_36px_-8px_rgba(0,0,0,0.45)] relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] hover:shadow-[0_12px_40px_rgba(110,168,254,0.18)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<!-- Circular Avatar with Refractive Ring -->
+<div class="relative w-28 h-28 mx-auto mb-6">
+<div class="absolute inset-0 rounded-full bg-gradient-to-tr from-primary to-secondary blur-md opacity-40 animate-pulse"></div>
+<div class="relative w-28 h-28 rounded-full bg-gradient-to-br from-surface-container-high to-surface-container border border-white/20 flex items-center justify-center text-3xl font-headline-xl text-primary font-bold shadow-inner">
+                RS
+              </div>
+</div>
+<!-- Profile Info in Card -->
+<div class="text-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">
+                Rajat Sahdev
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Quantitative &amp; Strategic Analyst
+              </p>
+</div>
+<!-- Three Glass Core Competency Chips -->
+<div class="flex items-center justify-center gap-2 mb-7 flex-wrap">
+<span class="px-3 py-1.5 rounded-full font-label-md text-label-md bg-white/[0.05] border border-white/10 text-on-surface-variant flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Python
+              </span>
+<span class="px-3 py-1.5 rounded-full font-label-md text-label-md bg-white/[0.05] border border-white/10 text-on-surface-variant flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Power BI
+              </span>
+<span class="px-3 py-1.5 rounded-full font-label-md text-label-md bg-white/[0.05] border border-white/10 text-on-surface-variant flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Excel
+              </span>
+</div>
+<!-- Subtle Live Status Indicator -->
+<div class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-low/70 border border-white/5 font-label-sm text-label-sm text-on-surface-variant text-center">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary"></span>
+</span>
+<span>Available for Internships &amp; Full-time Roles</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. ABOUT SECTION -->
+<section class="py-20" id="about">
+<!-- Section Label & Heading -->
+<div class="flex flex-col items-start mb-8">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-3">
+          Overview
+        </span>
+<h2 class="font-headline-xl text-headline-xl font-semibold text-on-surface tracking-tight">
+          About Me
+        </h2>
+</div>
+<!-- Verbatim Bio Paragraph -->
+<div class="p-8 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] relative mb-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+          I'm a first-year MBA student at Lovely Professional University,
+          Phagwara, focusing on Business Analysis and Finance. Before business
+          school, I spent close to two years as a Stereo Paint Artist at DNEG,
+          delivering pixel-accurate work under tight client deadlines. That
+          experience built the attention to detail and discipline I now bring to
+          analysing data and solving business problems.
+        </p>
+</div>
+<!-- 3 Glass Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- Stat 1 -->
+<div class="p-6 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent flex flex-col justify-between">
 <div>
- <span class="tag">Hello, I’m</span>
- <h1>Rajat Sahdev</h1>
- <p class="sub">Aspiring Business Analyst | Data-Driven Problem Solver</p>
- <p class="lead">MBA student in Business Analysis and Finance, turning raw business data into clear insights on sales, customers and retention.</p>
- <div class="btns"><a class="btn fill" href="#projects">View projects →</a><a class="btn line" href="#experience">Work experience</a></div>
- <div class="stats">
-  <div><b>2</b><span>EDA projects</span></div>
-  <div><b>7,000+</b><span>Customers analysed</span></div>
-  <div><b>4</b><span>Certifications</span></div>
- </div>
+<span class="material-symbols-outlined text-primary text-[28px] mb-2">analytics</span>
+<div class="font-numeric-metric text-numeric-metric text-primary mt-2">
+              2 Data Projects
+            </div>
 </div>
-<div class="idwrap">
- <span class="badge b1"><i>▮</i>Power BI</span><span class="badge b2"><i>◍</i>SQL</span>
- <span class="badge b3"><i>⌘</i>Python</span><span class="badge b4"><i>▤</i>Excel</span>
- <div class="id">
-  <div class="photo">RS<!-- Replace photo.jpg with your photo --><img src="final_img.png" alt="Rajat Sahdev" onerror="this.style.display='none'"></div>
-  <h2>Rajat Sahdev</h2>
-  <span class="pill">MBA · Business Analysis &amp; Finance</span>
-  <p class="role">Business Analyst</p>
-  <dl>
-   <div><dt>Core focus:</dt><dd>Data storytelling &amp; BI</dd></div>
-   <div><dt>Methodology:</dt><dd>Exploratory analysis</dd></div>
-   <div><dt>Status:</dt><dd class="open">Open to opportunities</dd></div>
-  </dl>
- </div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-3">
+            End-to-End Analytics
+          </div>
 </div>
-</div></header>
-
-<div class="ticker" aria-hidden="true"><div>
-<span>2 EDA projects</span><em>●</em><span>7,000+ customers analysed</span><em>●</em><span>4 certifications</span><em>●</em><span>Python · Pandas · NumPy</span><em>●</em><span>Power BI · Tableau · SQL</span><em>●</em><span>MBA at LPU</span><em>●</em>
-<span>2 EDA projects</span><em>●</em><span>7,000+ customers analysed</span><em>●</em><span>4 certifications</span><em>●</em><span>Python · Pandas · NumPy</span><em>●</em><span>Power BI · Tableau · SQL</span><em>●</em><span>MBA at LPU</span><em>●</em>
-</div></div>
-
-<section id="overview"><div class="wrap">
- <span class="tag">01. Overview</span>
- <h2 class="sec">About me</h2>
- <p class="intro">Turning data into clear business insights through analysis, visualization and structured problem-solving.</p>
- <div class="grid2">
-  <div>
-   <div class="dark">
-    <h3>Pixel-level precision meets business analysis</h3>
-    <p>I am an MBA student at Lovely Professional University, specializing in business analysis and finance, with a B.Sc. in Multimedia from GNA University Phagwara.</p>
-    <p>As a Stereo Paint Artist at DNEG, I delivered accurate, production-ready work to client requirements and deadlines. I now apply the same detail focus to data: cleaning it, exploring it and turning it into recommendations.</p>
-    <ul class="ck">
-     <li>Completed two end-to-end EDA projects in Python</li>
-     <li>Identified key sales segments and customer churn drivers</li>
-     <li>Documented analysis in structured, reproducible Jupyter Notebooks</li>
-    </ul>
-   </div>
-  </div>
-  <div>
-   <div class="dark"><h3 class="m">&lt;/&gt; Technical skills</h3>
-    <ul class="chips"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>MS Excel</li><li>Power BI</li><li>SQL</li><li>Tableau</li><li>Data cleaning</li><li>Data visualization</li><li>Exploratory analysis</li></ul>
-   </div>
-   <div class="dark"><h3 class="m">Power skills</h3>
-    <ul class="chips"><li>Leadership</li><li>Team player</li><li>Communication</li><li>Adaptability</li><li>Relationship building</li><li>Collaboration</li></ul>
-   </div>
-  </div>
- </div>
-</div></section>
-
-<section id="experience" style="padding-top:0"><div class="wrap">
- <span class="tag">02. Experience</span>
- <h2 class="sec">Work experience</h2>
- <div class="job">
-  <div class="when">OCT 2024 – JUL 2026</div>
-  <div class="dark">
-   <h3>Stereo Paint Artist · DNEG</h3>
-   <ul class="ck" style="border:0;padding-top:0;margin-top:0">
-    <li>Converted 2D footage into stereoscopic 3D with pixel-accurate paint work and clean plates to client requirements.</li>
-    <li>Removed unwanted objects, markers and rigs using compositing and paint techniques while keeping visual continuity.</li>
-    <li>Used Nuke and Silhouette for camera projection, 2D tracking and precision paint, delivering on deadline.</li>
-   </ul>
-  </div>
- </div>
-</div></section>
-
-<section id="projects" style="padding-top:0"><div class="wrap">
- <span class="tag">03. Projects</span>
- <h2 class="sec">Analytics projects</h2>
- <p class="intro">Two end-to-end exploratory data analysis (EDA) projects: examining a dataset to find patterns before making decisions.</p>
-
- <article class="dark proj">
-  <header><h3>Diwali Sales Analysis</h3><span>JUL 2026</span></header>
-  <h4>Problem</h4><p>Which customers, states and products drive sales in a retail dataset?</p>
-  <h4>Approach</h4>
-  <ul class="pl"><li>Cleaned and preprocessed the data using Pandas and NumPy.</li><li>Analyzed demographics, purchase behavior and trends by state, occupation and product category.</li><li>Visualized results with Matplotlib and Seaborn.</li></ul>
-  <h4>Key insights</h4>
-  <ul class="pl"><li>Female customers aged 26–35 are a key contributing segment.</li><li>Uttar Pradesh, Maharashtra and Karnataka are the top contributing states.</li></ul>
-  <ul class="chips"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li></ul>
-  <a class="lnk" href="https://github.com/rajat-sahdev/Diwali-Sales-Analysis">View project →</a>
- </article>
-
- <article class="dark proj">
-  <header><h3>EDA on Telecom Customer Churn</h3><span>JUL 2026</span></header>
-  <h4>Problem</h4><p>Why do customers leave a telecom service? (Churn means a customer stops using it.)</p>
-  <h4>Approach</h4>
-  <ul class="pl"><li>Analyzed a dataset of 7,000+ customers using Python.</li><li>Cleaned, validated and visualized the data in a Jupyter Notebook, following a reproducible workflow.</li></ul>
-  <h4>Key insights</h4>
-  <ul class="pl"><li>Contract type, tenure, internet service and value-added services are key churn drivers.</li><li>Developed data-driven recommendations to improve customer retention.</li></ul>
-  <ul class="chips"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Jupyter Notebook</li></ul>
-  <a class="lnk" href="https://github.com/rajat-sahdev/telco-customer-churn-analysis">View project →</a>
- </article>
-</div></section>
-
-<section id="certs" style="padding-top:0"><div class="wrap">
- <span class="tag">04. Certifications</span>
- <h2 class="sec">Certifications</h2>
- <div class="certs">
-  <div class="dark"><b>Tableau 2024.1: Essential Training</b><span>LinkedIn Learning · Oct 2026</span></div>
-  <div class="dark"><b>SQL Essential Training</b><span>LinkedIn Learning · Nov 2026</span></div>
-  <div class="dark"><b>Power BI Essential Training</b><span>LinkedIn Learning · Nov 2026</span></div>
-  <div class="dark"><b>Microsoft Excel with A.I Masterclass</b><span>Skill Course · Apr 2026</span></div>
- </div>
-</div></section>
-
-<section id="education" style="padding-top:0"><div class="wrap">
- <span class="tag">05. Education</span>
- <h2 class="sec">Education</h2>
- <div class="certs">
-  <div class="dark"><b>Master of Business Administration</b><span>Lovely Professional University, Phagwara, Punjab · Since Aug 2026</span></div>
-  <div class="dark"><b>Bachelor in Science (Multimedia)</b><span>GNA University Phagwara, Punjab · Jul 2019 – Sep 2022 · 81.3%</span></div>
- </div>
-</div></section>
-
-<section id="contact" class="contact" style="padding-top:0"><div class="wrap">
- <span class="tag">06. Contact</span>
- <h2 class="sec">Let’s connect</h2>
- <p class="intro">Open to internships, entry-level analyst roles and project collaborations.</p>
- <div class="btns">
-  <a class="btn fill" href="mailto:rajatsahdev16@gmail.com">Email me</a>
-  <a class="btn line" href="https://www.linkedin.com/in/rajatsahdev/">LinkedIn</a>
-  <a class="btn line" href="https://github.com/rajat-sahdev">GitHub</a>
-  <a class="btn line" href="Updated_Resume.pdf">Resume</a>
- </div>
-</div></section>
-
-<footer><div class="wrap">© 2026 Rajat Sahdev · +91-7009444986 · rajatsahdev16@gmail.com</div></footer>
-</body>
-</html>
+<!-- Stat 2 -->
+<div class="p-6 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary text-[28px] mb-2">database</span>
+<div class="font-numeric-metric text-numeric-metric text-secondary mt-2">
+              7,000+
+            </div>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-3">
+            Customer Records Analysed (Real-World Telecom &amp; Retail)
+          </div>
+</div>
+<!-- Stat 3 -->
+<div class="p-6 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-tertiary text-[28px] mb-2">verified</span>
+<div class="font-numeric-metric text-numeric-metric text-tertiary mt-2">
+              4 Certifications
+            </div>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant mt-3">
+            Tableau, SQL, Power BI &amp; Excel
+          </div>
+</div>
+</div>
+<!-- Education Mini-Timeline -->
+<div class="p-6 md:p-8 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-[24px]">school</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">
+            Education
+          </h3>
+</div>
+<!-- Timeline Items -->
+<div class="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-white/15">
+<!-- Timeline Node 1 -->
+<div class="relative">
+<span class="absolute -left-[29px] top-1.5 w-4 h-4 rounded-full bg-primary border-4 border-surface shadow-[0_0_12px_rgba(110,168,254,0.6)]"></span>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface">
+                MBA, Lovely Professional University, Phagwara
+              </h4>
+<span class="font-label-md text-label-md text-primary font-medium">Since Aug 2026</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Focus in Business Analysis &amp; Finance
+            </p>
+</div>
+<!-- Timeline Node 2 -->
+<div class="relative">
+<span class="absolute -left-[29px] top-1.5 w-4 h-4 rounded-full bg-secondary border-4 border-surface shadow-[0_0_12px_rgba(200,191,255,0.4)]"></span>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+<h4 class="font-headline-sm text-headline-sm font-semibold text-on-surface">
+                B.Sc. (Multimedia), GNA University, Phagwara
+              </h4>
+<span class="font-label-md text-label-md text-secondary font-medium">2019 - 2022</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Graduated with First Class distinction (81.3%)
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. PROJECTS SECTION -->
+<section class="py-20" id="projects">
+<!-- Section Label & Heading -->
+<div class="flex flex-col items-start mb-4">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest px-3 py-1 rounded-full bg-tertiary/10 border border-tertiary/20 mb-3">
+          Portfolio Showcase
+        </span>
+<h2 class="font-headline-xl text-headline-xl font-semibold text-on-surface tracking-tight">
+          Featured Projects
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">
+          Data analytics case studies focused on actionable business insights.
+        </p>
+</div>
+<!-- Two Large Side-by-Side Glass Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+<!-- Project Card 1: Diwali Sales Analysis -->
+<div class="p-7 md:p-8 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] hover:shadow-[0_12px_40px_rgba(110,168,254,0.15)] flex flex-col justify-between relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<div>
+<!-- Badge -->
+<div class="flex items-center justify-between mb-4">
+<span class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary/20 text-primary border border-primary/30">
+                Exploratory Data Analysis (EDA) | Python
+              </span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">dataset</span>
+</div>
+<!-- Title -->
+<h3 class="font-headline-lg text-headline-lg font-semibold text-on-surface mb-3">
+              Diwali Sales Analysis
+            </h3>
+<!-- Description -->
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+              End-to-end analysis of retail sales data covering cleaning,
+              preprocessing, and visualisation of customer demographics, purchase
+              behaviour, and sales trends.
+            </p>
+<!-- Key Insight Callout Box -->
+<div class="p-4 rounded-xl bg-surface-container-high/40 border-l-2 border-primary mb-6">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">lightbulb</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-normal">
+<strong class="text-primary font-headline-sm">Key insight:</strong> Female customers aged 26-35 and the
+                  states of Uttar Pradesh, Maharashtra, and Karnataka were the
+                  biggest contributors to sales.
+                </p>
+</div>
+</div>
+<!-- Tool Chips -->
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Python</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Pandas</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">NumPy</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Matplotlib</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Seaborn</span>
+</div>
+</div>
+<!-- Bottom Button -->
+<a class="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-on-surface transition-all duration-200 group" href="#contact">
+<span class="font-label-md text-label-md font-medium text-primary">View Project Details</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform text-primary">arrow_forward</span>
+</a>
+</div>
+<!-- Project Card 2: Telecom Customer Churn Analysis -->
+<div class="p-7 md:p-8 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] hover:shadow-[0_12px_40px_rgba(200,191,255,0.15)] flex flex-col justify-between relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<div>
+<!-- Badge -->
+<div class="flex items-center justify-between mb-4">
+<span class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-secondary/20 text-secondary border border-secondary/30">
+                Exploratory Data Analysis (EDA) | Python
+              </span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">hub</span>
+</div>
+<!-- Title -->
+<h3 class="font-headline-lg text-headline-lg font-semibold text-on-surface mb-3">
+              Telecom Customer Churn Analysis
+            </h3>
+<!-- Description -->
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+              Analysis of 7,000+ telecom customers to uncover churn patterns.
+              Identified key churn drivers: contract type, tenure, internet
+              service, and value-added services, then proposed data-driven
+              retention recommendations.
+            </p>
+<!-- Jupyter Note Callout -->
+<div class="p-4 rounded-xl bg-surface-container-high/40 border-l-2 border-secondary mb-6">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">terminal</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-normal">
+<strong class="text-secondary font-headline-sm">Jupyter Notebook:</strong> Documented in a structured,
+                  reproducible Jupyter Notebook environment with statistical
+                  breakdowns.
+                </p>
+</div>
+</div>
+<!-- Tool Chips -->
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Python</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Pandas</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">NumPy</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Matplotlib</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Seaborn</span>
+<span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-label-sm text-label-sm text-on-surface-variant">Jupyter</span>
+</div>
+</div>
+<!-- Bottom Button -->
+<a class="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-on-surface transition-all duration-200 group" href="#contact">
+<span class="font-label-md text-label-md font-medium text-secondary">View Project Details</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform text-secondary">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 4. EXPERIENCE & SKILLS SECTION -->
+<section class="py-20" id="experience">
+<!-- Section Label & Heading -->
+<div class="flex flex-col items-start mb-10">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 mb-3">
+          Background &amp; Capabilities
+        </span>
+<h2 class="font-headline-xl text-headline-xl font-semibold text-on-surface tracking-tight">
+          Experience &amp; Skills
+        </h2>
+</div>
+<!-- 2-Column Responsive Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Work Experience Card -->
+<div class="lg:col-span-6 p-7 md:p-8 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<div class="flex items-center justify-between mb-4">
+<span class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-high text-primary font-medium">
+              Industry Experience
+            </span>
+<span class="font-label-md text-label-md text-on-surface-variant">Oct 2024 - Jul 2026</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-1">
+            Stereo Paint Artist
+          </h3>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-6">
+            DNEG
+          </h4>
+<!-- Verbatim Bullet Points -->
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span class="leading-relaxed">
+                Converted 2D footage into stereoscopic 3D with pixel-accurate
+                paint work and clean plates.
+              </span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span class="leading-relaxed">
+                Removed unwanted objects, markers, and rigs while maintaining
+                visual continuity.
+              </span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span class="leading-relaxed">
+                Used Nuke and Silhouette for camera projection, 2D tracking, and
+                precision paint, delivering on deadline.
+              </span>
+</li>
+</ul>
+<div class="mt-8 pt-6 border-t border-white/10 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">precision_manufacturing</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Rigorous high-stakes production environment demanding 100% precision.
+            </p>
+</div>
+</div>
+<!-- Right Column: Skills & Certifications -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<!-- Card A: Skills -->
+<div class="p-6 md:p-7 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<div class="flex items-center gap-2.5 mb-5">
+<span class="material-symbols-outlined text-primary text-[22px]">psychology</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">
+                Skills
+              </h3>
+</div>
+<!-- Sub-section: Tools -->
+<div class="mb-5">
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-3">
+                Tools &amp; Analytics Stack
+              </h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary/10 border border-primary/25 text-primary hover:bg-primary/20 transition-colors">
+                  MS Excel
+                </span>
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary/10 border border-primary/25 text-primary hover:bg-primary/20 transition-colors">
+                  Python
+                </span>
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary/10 border border-primary/25 text-primary hover:bg-primary/20 transition-colors">
+                  Power BI
+                </span>
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary/10 border border-primary/25 text-primary hover:bg-primary/20 transition-colors">
+                  SQL
+                </span>
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary/10 border border-primary/25 text-primary hover:bg-primary/20 transition-colors">
+                  Tableau
+                </span>
+</div>
+</div>
+<!-- Sub-section: Strengths -->
+<div>
+<h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-3">
+                Core Strengths
+              </h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-secondary/10 border border-secondary/25 text-secondary hover:bg-secondary/20 transition-colors">
+                  Leadership
+                </span>
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-secondary/10 border border-secondary/25 text-secondary hover:bg-secondary/20 transition-colors">
+                  Communication
+                </span>
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-secondary/10 border border-secondary/25 text-secondary hover:bg-secondary/20 transition-colors">
+                  Adaptability
+                </span>
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-secondary/10 border border-secondary/25 text-secondary hover:bg-secondary/20 transition-colors">
+                  Collaboration
+                </span>
+<span class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-secondary/10 border border-secondary/25 text-secondary hover:bg-secondary/20 transition-colors">
+                  Relationship Building
+                </span>
+</div>
+</div>
+</div>
+<!-- Card B: Certifications -->
+<div class="p-6 md:p-7 rounded-[22px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.28] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<div class="flex items-center gap-2.5 mb-5">
+<span class="material-symbols-outlined text-tertiary text-[22px]">workspace_premium</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">
+                Certifications
+              </h3>
+</div>
+<ul class="space-y-3 font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+<div class="flex items-center gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Tableau 2024.1 Essential Training</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 2026</span>
+</li>
+<li class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+<div class="flex items-center gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>SQL Essential Training</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nov 2026</span>
+</li>
+<li class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+<div class="flex items-center gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Power BI Essential Training</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nov 2026</span>
+</li>
+<li class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+<div class="flex items-center gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Microsoft Excel with A.I Masterclass, Skill Course</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Apr 2026</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. CONTACT SECTION -->
+<section class="py-24" id="contact">
+<div class="max-w-3xl mx-auto text-center">
+<!-- Heading -->
+<h2 class="font-headline-xl text-headline-xl font-semibold text-on-surface mb-3 tracking-tight">
+          Let's Connect
+        </h2>
+<!-- Subtitle -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto mb-10">
+          Open to internships and opportunities in business and data analytics.
+        </p>
+<!-- Large Centered Glass Card -->
+<div class="p-8 md:p-10 rounded-[24px] bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.14] shadow-[0_16px_36px_-8px_rgba(0,0,0,0.45)] relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent">
+<!-- 4 Responsive Action Links -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+<!-- Email -->
+<a class="flex items-center gap-3 p-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-on-surface transition-all duration-200 hover:border-primary/40 group text-left" href="mailto:rajatsahdev16@gmail.com">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+<div class="overflow-hidden">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Email</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">rajatsahdev16@gmail.com</div>
+</div>
+</a>
+<!-- LinkedIn -->
+<a class="flex items-center gap-3 p-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-on-surface transition-all duration-200 hover:border-secondary/40 group text-left" href="https://linkedin.com/in/rajatsahdev" rel="noopener noreferrer" target="_blank">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors shrink-0">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</div>
+<div class="overflow-hidden">
+<div class="font-label-sm text-label-sm text-on-surface-variant">LinkedIn</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">linkedin.com/in/rajatsahdev</div>
+</div>
+</a>
+<!-- GitHub -->
+<a class="flex items-center gap-3 p-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-on-surface transition-all duration-200 hover:border-tertiary/40 group text-left" href="https://github.com/rajat-sahdev" rel="noopener noreferrer" target="_blank">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors shrink-0">
+<span class="material-symbols-outlined text-[20px]">code</span>
+</div>
+<div class="overflow-hidden">
+<div class="font-label-sm text-label-sm text-on-surface-variant">GitHub</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">github.com/rajat-sahdev</div>
+</div>
+</a>
+<!-- Phone -->
+<a class="flex items-center gap-3 p-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-on-surface transition-all duration-200 hover:border-primary/40 group text-left" href="tel:+917009444986">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</div>
+<div class="overflow-hidden">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Phone</div>
+<div class="font-body-sm text-body-sm font-medium text-on-surface truncate">+91-7009444986</div>
+</div>
+</a>
+</div>
+<!-- Direct Send an Email Button -->
+<a class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-headline-sm text-headline-sm bg-primary-container hover:bg-primary text-on-primary-container font-semibold transition-all duration-300 shadow-[0_0_24px_rgba(110,168,254,0.35)] hover:scale-[1.02]" href="mailto:rajatsahdev16@gmail.com">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span>Send an Email</span>
+</a>
+</div>
+<!-- In-Content Signature / Copyright -->
+<div class="mt-12 text-center">
+<p class="font-body-sm text-body-sm text-outline">
+            © 2026 Rajat Sahdev
+          </p>
+</div>
+</div>
+</section>
+</div>
+</div></main><footer class="relative z-10 w-full bg-surface-container-lowest/60 backdrop-blur-[20px] border-t border-white/5 py-space-lg mt-space-xl"><div class="max-w-[1100px] mx-auto px-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant"><span>© 2026 Rajat Sahdev. All rights reserved.</span><div class="flex items-center gap-space-md font-label-sm text-label-sm"><span class="text-primary">Financial Modeling &amp; Strategy</span><span class="w-1 h-1 rounded-full bg-outline-variant"></span><span class="text-on-surface-variant">Executive Analytics</span></div></div></footer></body></html>

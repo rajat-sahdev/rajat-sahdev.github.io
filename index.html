@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rajat Sahdev | Business Analysis &amp; Finance Portfolio</title>
-  <meta name="description" content="Portfolio of Rajat Sahdev, MBA Candidate focusing on Business Analysis and Finance. Turning data into decisions with Python, Excel, Power BI, SQL, and Tableau." />
-  <meta property="og:title" content="Rajat Sahdev | Business Analysis &amp; Finance Portfolio" />
-  <meta property="og:description" content="Portfolio of Rajat Sahdev, MBA Candidate focusing on Business Analysis and Finance. Turning data into decisions with Python, Excel, Power BI, SQL, and Tableau." />
+  <title>Rajat Sahdev | Aspiring Business &amp; Data Analyst</title>
+  <meta name="description" content="Rajat Sahdev — MBA Candidate | Business Analysis &amp; Finance. Turning data into decisions. I bridge the gap between raw data and the decisions that grow a business." />
+  <meta property="og:title" content="Rajat Sahdev | Aspiring Business &amp; Data Analyst" />
+  <meta property="og:description" content="Rajat Sahdev — MBA Candidate | Business Analysis &amp; Finance. Turning data into decisions. I bridge the gap between raw data and the decisions that grow a business." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://rajat-sahdev.github.io/preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://rajat-sahdev.github.io/preview.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%233B6FD4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Plus Jakarta Sans,Inter,sans-serif' font-weight='700' font-size='15'%3ERS%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add("js");</script>
   <style>
     /* =========================================================================
        COLOUR PALETTE & DESIGN TOKENS
@@ -259,11 +263,21 @@
     html.theme-ready .callout-box,
     html.theme-ready .tool-chip,
     html.theme-ready .project-btn,
+    html.theme-ready .projects-github-btn,
     html.theme-ready .skill-chip,
     html.theme-ready .cert-item,
+    html.theme-ready .cert-group,
+    html.theme-ready .certs-toggle-btn,
+    html.theme-ready .certs-linkedin-btn,
     html.theme-ready .contact-link,
     html.theme-ready .contact-icon-box,
     html.theme-ready .timeline-dot,
+    html.theme-ready .journey-card,
+    html.theme-ready .journey-node,
+    html.theme-ready .journey-dot,
+    html.theme-ready .workflow-card,
+    html.theme-ready .workflow-step,
+    html.theme-ready .skill-group-box,
     html.theme-ready .site-footer {
       transition:
         background-color 0.3s ease,
@@ -569,14 +583,14 @@
       scroll-margin-top: 84px;
     }
 
-    /* Scroll Fade-in Animation */
-    .reveal {
+    /* Scroll Fade-in Animation (only hides elements when JavaScript is active) */
+    html.js .reveal {
       opacity: 0;
       transform: translateY(22px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal.is-visible {
+    html.js .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -585,7 +599,7 @@
       html {
         scroll-behavior: auto;
       }
-      .reveal {
+      html.js .reveal {
         opacity: 1;
         transform: none;
         transition: none;
@@ -593,6 +607,24 @@
       .avatar-glow,
       .ping-ring {
         animation: none !important;
+      }
+      .journey-node,
+      .workflow-step,
+      .project-btn,
+      .project-btn-arrow,
+      .projects-github-btn,
+      a.cert-item,
+      a.cert-item .cert-ext-icon,
+      .certs-toggle-btn,
+      .certs-linkedin-btn {
+        transition: none !important;
+      }
+      .project-btn:hover,
+      .project-btn:hover .project-btn-arrow,
+      .projects-github-btn:hover,
+      a.cert-item:hover,
+      a.cert-item:hover .cert-ext-icon {
+        transform: none !important;
       }
     }
 
@@ -773,6 +805,24 @@
       font-weight: 700;
       color: var(--accent);
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
     }
 
     .profile-info {
@@ -982,6 +1032,7 @@
       line-height: 40px;
       letter-spacing: -0.02em;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       margin-top: 0.5rem;
     }
 
@@ -1086,9 +1137,210 @@
       margin-top: 0.25rem;
     }
 
+    /* Career Journey Horizontal/Vertical Infographic */
+    .journey-card {
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .journey-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding-left: 1.75rem;
+    }
+
+    .journey-track::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-2), var(--accent), var(--accent-3));
+      opacity: 0.45;
+      border-radius: 9999px;
+    }
+
+    .journey-step {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .journey-dot {
+      position: absolute;
+      left: -29px;
+      top: 1.15rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      border: 4px solid var(--bg);
+      z-index: 2;
+    }
+
+    .journey-dot-primary {
+      background-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .journey-dot-secondary {
+      background-color: var(--accent-2);
+      box-shadow: 0 0 12px var(--accent-2-glow);
+    }
+
+    .journey-dot-tertiary {
+      background-color: var(--accent-3);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .journey-node {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: 14px;
+      background: var(--surface-item);
+      border: 1px solid var(--surface-item-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.375rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .journey-node:hover {
+      transform: translateY(-2px);
+      background: var(--surface-subtle-hover);
+      border-color: var(--glass-border-hover);
+    }
+
+    .journey-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .journey-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .journey-date {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .journey-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .journey-arrow {
+      display: none;
+    }
+
     /* =========================================================================
        3. PROJECTS SECTION
        ========================================================================= */
+    .workflow-card {
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .workflow-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--body);
+    }
+
+    .workflow-steps {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .workflow-step {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.625rem 0.875rem;
+      border-radius: 14px;
+      background: var(--surface-item);
+      border: 1px solid var(--surface-item-border);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .workflow-step:hover {
+      transform: translateY(-2px);
+      background: var(--surface-subtle-hover);
+      border-color: var(--glass-border-hover);
+    }
+
+    .workflow-icon-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wf-primary {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .wf-secondary {
+      background-color: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+
+    .wf-tertiary {
+      background-color: var(--accent-3-soft);
+      color: var(--accent-3);
+    }
+
+    .workflow-step-label {
+      font-family: var(--font-display);
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 600;
+      color: var(--heading);
+      white-space: nowrap;
+    }
+
+    .workflow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .workflow-connector svg {
+      width: 16px;
+      height: 16px;
+      transform: rotate(90deg);
+    }
+
     .projects-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1222,20 +1474,79 @@
       line-height: 18px;
       font-weight: 500;
       letter-spacing: 0.02em;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .project-btn:hover {
       background: var(--surface-subtle-hover);
       border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
     }
 
-    .project-btn svg {
+    .project-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      background: var(--surface-subtle-hover);
+      border-color: var(--glass-border-hover);
+    }
+
+    .project-btn.text-secondary:focus-visible {
+      outline-color: var(--accent-2);
+    }
+
+    .project-btn-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .project-btn-arrow {
       transition: transform 0.2s ease;
     }
 
-    .project-btn:hover svg {
+    .project-btn:hover .project-btn-arrow {
       transform: translateX(4px);
+    }
+
+    .projects-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .projects-github-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5625rem 1.125rem;
+      border-radius: 9999px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 600;
+      background: var(--surface-pill);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      color: var(--heading);
+      box-shadow: var(--glass-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .projects-github-btn:hover {
+      background: var(--surface-pill-hover);
+      border-color: var(--glass-border-hover);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .projects-github-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      background: var(--surface-pill-hover);
+      border-color: var(--glass-border-hover);
     }
 
     /* =========================================================================
@@ -1349,6 +1660,30 @@
       margin-top: 1.25rem;
     }
 
+    .skill-group-box {
+      padding: 0.875rem 1rem;
+      border-radius: 14px;
+      background: var(--surface-item);
+      border: 1px solid var(--surface-item-border);
+    }
+
+    .skill-group-box + .skill-group-box {
+      margin-top: 0.875rem;
+    }
+
+    .skill-group-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.625rem;
+    }
+
+    .skill-group-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
     .skill-group-label {
       font-size: 11px;
       line-height: 16px;
@@ -1356,7 +1691,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--body);
-      margin-bottom: 0.75rem;
+      margin: 0;
     }
 
     .skill-chips {
@@ -1395,42 +1730,212 @@
       background-color: var(--accent-2-soft-hover);
     }
 
-    /* Certifications List */
+    /* Certifications Section Card (3-Column Desktop, Stacked Mobile) */
+    .certs-card {
+      margin-top: 2rem;
+    }
+
+    .certs-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .certs-card-header .card-heading-row {
+      margin-bottom: 0;
+    }
+
+    .certs-groups {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .cert-group {
+      padding: 1rem;
+      border-radius: 16px;
+      background: var(--surface-item);
+      border: 1px solid var(--surface-item-border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cert-group-heading {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--body);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--divider);
+    }
+
     .cert-list {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.625rem;
     }
 
     .cert-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.625rem 0.75rem;
+      gap: 0.625rem;
+      padding: 0.6875rem 0.75rem;
       border-radius: 12px;
-      background: var(--surface-item);
+      background: var(--surface-subtle);
       border: 1px solid var(--surface-item-border);
       font-size: 13px;
-      line-height: 20px;
+      line-height: 19px;
       color: var(--heading);
+    }
+
+    a.cert-item {
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    a.cert-item:hover {
+      background: var(--surface-subtle-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    a.cert-item:hover .cert-title {
+      color: var(--accent);
+    }
+
+    a.cert-item:hover .cert-ext-icon {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    a.cert-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .cert-left {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.625rem;
       min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .cert-left .chip-dot {
+      margin-top: 6px;
+    }
+
+    .cert-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .cert-title {
+      font-weight: 500;
+      color: var(--heading);
+      transition: color 0.2s ease;
+    }
+
+    .cert-meta {
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .cert-right {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .cert-date {
       font-size: 11px;
       line-height: 16px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--body);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .cert-ext-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .certs-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--divider);
+    }
+
+    .certs-toggle-btn,
+    .certs-linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 9999px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      background: var(--surface-pill);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      color: var(--heading);
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+
+    .certs-toggle-btn:hover,
+    .certs-linkedin-btn:hover {
+      background: var(--surface-pill-hover);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .certs-toggle-btn:focus-visible,
+    .certs-linkedin-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 1023px) {
+      html.js .certs-card:not(.certs-expanded) .cert-group.is-collapsed-mobile {
+        display: none;
+      }
+
+      html.js .certs-card:not(.certs-expanded) .cert-item.is-collapsed-mobile {
+        display: none;
+      }
+
+      html:not(.js) .certs-toggle-btn {
+        display: none;
+      }
     }
 
     /* =========================================================================
@@ -1441,7 +1946,7 @@
     }
 
     .contact-inner {
-      max-width: 48rem;
+      max-width: 54rem;
       margin: 0 auto;
       text-align: center;
     }
@@ -1451,7 +1956,19 @@
       line-height: 28px;
       color: var(--body);
       max-width: 32rem;
-      margin: 0.75rem auto 2.5rem;
+      margin: 0.75rem auto 0.875rem;
+    }
+
+    .contact-location {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4375rem;
+      margin: 0 auto 2.5rem;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .contact-card {
@@ -1562,13 +2079,6 @@
       padding: 1rem 2rem;
     }
 
-    .contact-copyright {
-      margin-top: 3rem;
-      font-size: 13px;
-      line-height: 20px;
-      color: var(--muted);
-    }
-
     /* =========================================================================
        FOOTER
        ========================================================================= */
@@ -1651,6 +2161,14 @@
       }
     }
 
+    @media (max-width: 639px) {
+      .nav-links {
+        padding-right: 1.25rem;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 24px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 24px), transparent 100%);
+      }
+    }
+
     @media (min-width: 640px) {
       .site-header {
         padding: 1rem 1rem 0;
@@ -1674,10 +2192,6 @@
         justify-content: space-between;
       }
 
-      .contact-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .footer-inner {
         flex-direction: row;
       }
@@ -1699,9 +2213,68 @@
       }
 
       .education-card,
+      .journey-card,
       .project-card,
       .experience-card {
         padding: 2rem;
+      }
+
+      .journey-track {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        padding-left: 0;
+        padding-top: 1.75rem;
+      }
+
+      .journey-track::before {
+        left: 16.5%;
+        right: 16.5%;
+        top: 7px;
+        bottom: auto;
+        width: auto;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      }
+
+      .journey-step {
+        align-items: stretch;
+      }
+
+      .journey-dot {
+        left: 50%;
+        top: -28px;
+        transform: translateX(-50%);
+      }
+
+      .journey-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        right: -13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        z-index: 3;
+      }
+
+      .workflow-card {
+        padding: 1.375rem 1.75rem;
+      }
+
+      .workflow-steps {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .workflow-step {
+        justify-content: center;
+        padding: 0.625rem 0.75rem;
+      }
+
+      .workflow-connector svg {
+        transform: rotate(0deg);
       }
 
       .skills-card,
@@ -1720,6 +2293,10 @@
 
       .contact-card {
         padding: 2.5rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -1746,6 +2323,19 @@
 
       .right-column-stack {
         grid-column: span 6;
+      }
+
+      .certs-groups {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+      }
+
+      .certs-toggle-btn {
+        display: none;
+      }
+
+      .certs-actions {
+        justify-content: flex-end;
       }
     }
   </style>
@@ -1830,8 +2420,7 @@
             <h1 class="hero-title">Turning data into decisions.</h1>
 
             <p class="hero-subtitle">
-              I'm Rajat Sahdev. I use Python, Excel, and Power BI to find patterns
-              in data and turn them into clear business insights.
+              I bridge the gap between raw data and the decisions that grow a business.
             </p>
 
             <div class="cta-row">
@@ -1856,12 +2445,20 @@
             <div class="glass-card glass-card-lg glass-hover profile-card">
               <div class="avatar-wrap">
                 <div class="avatar-glow" aria-hidden="true"></div>
-                <div class="avatar-circle">RS</div>
+                <div class="avatar-circle">
+                  <img
+                    src="https://raw.githubusercontent.com/rajat-sahdev/rajat-sahdev.github.io/main/final_img.png"
+                    alt="Rajat Sahdev"
+                    loading="lazy"
+                    onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+                  />
+                  <span class="avatar-fallback" aria-hidden="true">RS</span>
+                </div>
               </div>
 
               <div class="profile-info">
                 <h3 class="profile-name">Rajat Sahdev</h3>
-                <p class="profile-role">Quantitative &amp; Strategic Analyst</p>
+                <p class="profile-role">Aspiring Business &amp; Data Analyst</p>
               </div>
 
               <div class="hero-chips">
@@ -1919,7 +2516,7 @@
                 <path d="M13 17V5"/>
                 <path d="M8 17v-3"/>
               </svg>
-              <div class="stat-value text-primary">2 Data Projects</div>
+              <div class="stat-value text-primary" data-count-target="2" data-count-suffix=" Data Projects">2 Data Projects</div>
             </div>
             <div class="stat-label">End-to-End Analytics</div>
           </div>
@@ -1931,7 +2528,7 @@
                 <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
                 <path d="M3 12a9 3 0 0 0 18 0"/>
               </svg>
-              <div class="stat-value text-secondary">7,000+</div>
+              <div class="stat-value text-secondary" data-count-target="7000" data-count-comma="true" data-count-suffix="+">7,000+</div>
             </div>
             <div class="stat-label">Customer Records Analysed (Real-World Telecom &amp; Retail)</div>
           </div>
@@ -1942,7 +2539,7 @@
                 <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
                 <path d="m9 12 2 2 4-4"/>
               </svg>
-              <div class="stat-value text-tertiary">4 Certifications</div>
+              <div class="stat-value text-tertiary" data-count-target="13" data-count-suffix=" Certifications">13 Certifications</div>
             </div>
             <div class="stat-label">Tableau, SQL, Power BI &amp; Excel</div>
           </div>
@@ -1978,6 +2575,72 @@
             </div>
           </div>
         </div>
+
+        <!-- Career Journey Timeline Infographic -->
+        <div class="glass-card journey-card reveal">
+          <div class="card-heading-row">
+            <svg width="22" height="22" class="text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="19" r="3"/>
+              <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/>
+              <circle cx="18" cy="5" r="3"/>
+            </svg>
+            <h3 class="card-heading">Career Journey</h3>
+          </div>
+
+          <ol class="journey-track" aria-label="Career Journey Timeline">
+            <li class="journey-step">
+              <span class="journey-dot journey-dot-primary" aria-hidden="true"></span>
+              <div class="journey-node">
+                <div class="journey-node-top">
+                  <span class="journey-date text-primary">Oct 2024-Jul 2026</span>
+                  <svg class="journey-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="14" x="3" y="5" rx="2"/>
+                    <path d="m10 9 5 3-5 3z"/>
+                  </svg>
+                </div>
+                <div class="journey-title">Stereo Paint Artist, DNEG</div>
+              </div>
+              <span class="journey-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </span>
+            </li>
+
+            <li class="journey-step">
+              <span class="journey-dot journey-dot-primary" aria-hidden="true"></span>
+              <div class="journey-node">
+                <div class="journey-node-top">
+                  <span class="journey-date text-primary">Aug 2026-present</span>
+                  <svg class="journey-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v18h18"/>
+                    <path d="m19 9-5 5-4-4-3 3"/>
+                  </svg>
+                </div>
+                <div class="journey-title">MBA, LPU</div>
+              </div>
+              <span class="journey-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </span>
+            </li>
+
+            <li class="journey-step">
+              <span class="journey-dot journey-dot-tertiary" aria-hidden="true"></span>
+              <div class="journey-node">
+                <div class="journey-node-top">
+                  <span class="journey-date text-tertiary">2026</span>
+                  <svg class="journey-icon text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6"/>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                  </svg>
+                </div>
+                <div class="journey-title">Analytics certifications</div>
+              </div>
+            </li>
+          </ol>
+        </div>
       </section>
 
       <!-- 3. PROJECTS SECTION -->
@@ -1990,8 +2653,229 @@
           </p>
         </div>
 
-        <!-- Project cards generated dynamically from PROJECTS array in <script> -->
-        <div class="projects-grid" id="projects-grid"></div>
+        <!-- Analytics Workflow Infographic -->
+        <div class="glass-card workflow-card reveal" aria-label="Analytics Workflow">
+          <div class="workflow-header">
+            <svg width="15" height="15" class="text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20V10"/>
+              <path d="M18 20V4"/>
+              <path d="M6 20v-4"/>
+            </svg>
+            <span>Analytics Workflow</span>
+          </div>
+
+          <div class="workflow-steps">
+            <div class="workflow-step">
+              <span class="workflow-icon-wrap wf-primary" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="21" x2="14" y1="4" y2="4"/>
+                  <line x1="10" x2="3" y1="4" y2="4"/>
+                  <line x1="21" x2="12" y1="12" y2="12"/>
+                  <line x1="8" x2="3" y1="12" y2="12"/>
+                  <line x1="21" x2="16" y1="20" y2="20"/>
+                  <line x1="12" x2="3" y1="20" y2="20"/>
+                  <circle cx="12" cy="4" r="2"/>
+                  <circle cx="10" cy="12" r="2"/>
+                  <circle cx="14" cy="20" r="2"/>
+                </svg>
+              </span>
+              <span class="workflow-step-label">Clean Data</span>
+            </div>
+
+            <div class="workflow-connector" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </div>
+
+            <div class="workflow-step">
+              <span class="workflow-icon-wrap wf-secondary" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="m21 21-4.3-4.3"/>
+                </svg>
+              </span>
+              <span class="workflow-step-label">Explore</span>
+            </div>
+
+            <div class="workflow-connector" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </div>
+
+            <div class="workflow-step">
+              <span class="workflow-icon-wrap wf-tertiary" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"/>
+                  <path d="M18 17V9"/>
+                  <path d="M13 17V5"/>
+                  <path d="M8 17v-3"/>
+                </svg>
+              </span>
+              <span class="workflow-step-label">Visualise</span>
+            </div>
+
+            <div class="workflow-connector" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </div>
+
+            <div class="workflow-step">
+              <span class="workflow-icon-wrap wf-primary" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                  <path d="M9 18h6"/>
+                  <path d="M10 22h4"/>
+                </svg>
+              </span>
+              <span class="workflow-step-label">Insight</span>
+            </div>
+
+            <div class="workflow-connector" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </div>
+
+            <div class="workflow-step">
+              <span class="workflow-icon-wrap wf-secondary" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <span class="workflow-step-label">Recommend</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1: Diwali Sales Analysis -->
+          <article class="glass-card project-card reveal glass-hover">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge project-badge-primary">Exploratory Data Analysis (EDA) | Python</span>
+                <svg width="20" height="20" class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M3 9h18"/>
+                  <path d="M3 15h18"/>
+                  <path d="M9 3v18"/>
+                </svg>
+              </div>
+              <h3 class="project-title">Diwali Sales Analysis</h3>
+              <p class="project-desc">
+                End-to-end analysis of retail sales data covering cleaning, preprocessing, and visualisation of customer demographics, purchase behaviour, and sales trends.
+              </p>
+              <div class="callout-box">
+                <div class="callout-inner">
+                  <svg width="20" height="20" class="callout-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                    <path d="M9 18h6"/>
+                    <path d="M10 22h4"/>
+                  </svg>
+                  <p class="callout-text"><strong class="callout-label text-primary">Key insight: </strong>Female customers aged 26-35 and the states of Uttar Pradesh, Maharashtra, and Karnataka were the biggest contributors to sales.</p>
+                </div>
+              </div>
+              <div class="tool-chips">
+                <span class="tool-chip">Python</span>
+                <span class="tool-chip">Pandas</span>
+                <span class="tool-chip">NumPy</span>
+                <span class="tool-chip">Matplotlib</span>
+                <span class="tool-chip">Seaborn</span>
+              </div>
+            </div>
+            <a class="project-btn text-primary" href="https://github.com/rajat-sahdev/Diwali-Sales-Analysis" target="_blank" rel="noopener noreferrer">
+              <span class="project-btn-label">
+                <svg width="16" height="16" class="text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                  <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+              </span>
+              <svg width="18" height="18" class="project-btn-arrow text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Project 2: Telecom Customer Churn Analysis -->
+          <article class="glass-card project-card reveal glass-hover-secondary">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge project-badge-secondary">Exploratory Data Analysis (EDA) | Python</span>
+                <svg width="20" height="20" class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/>
+                  <circle cx="19" cy="5" r="2"/>
+                  <circle cx="5" cy="19" r="2"/>
+                  <circle cx="5" cy="5" r="2"/>
+                  <circle cx="19" cy="19" r="2"/>
+                  <path d="M14.12 9.88 17.5 6.5"/>
+                  <path d="m6.5 17.5 3.38-3.38"/>
+                  <path d="M9.88 9.88 6.5 6.5"/>
+                  <path d="m17.5 17.5-3.38-3.38"/>
+                </svg>
+              </div>
+              <h3 class="project-title">Telecom Customer Churn Analysis</h3>
+              <p class="project-desc">
+                Analysis of 7,000+ telecom customers to uncover churn patterns. Identified key churn drivers: contract type, tenure, internet service, and value-added services, then proposed data-driven retention recommendations.
+              </p>
+              <div class="callout-box callout-box-secondary">
+                <div class="callout-inner">
+                  <svg width="20" height="20" class="callout-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5"/>
+                    <line x1="12" x2="20" y1="19" y2="19"/>
+                  </svg>
+                  <p class="callout-text"><strong class="callout-label text-secondary">Jupyter Notebook: </strong>Documented in a structured, reproducible Jupyter Notebook environment with statistical breakdowns.</p>
+                </div>
+              </div>
+              <div class="tool-chips">
+                <span class="tool-chip">Python</span>
+                <span class="tool-chip">Pandas</span>
+                <span class="tool-chip">NumPy</span>
+                <span class="tool-chip">Matplotlib</span>
+                <span class="tool-chip">Seaborn</span>
+                <span class="tool-chip">Jupyter</span>
+              </div>
+            </div>
+            <a class="project-btn text-secondary" href="https://github.com/rajat-sahdev/telco-customer-churn-analysis" target="_blank" rel="noopener noreferrer">
+              <span class="project-btn-label">
+                <svg width="16" height="16" class="text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                  <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+              </span>
+              <svg width="18" height="18" class="project-btn-arrow text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- ADD NEW PROJECT HERE -->
+        </div>
+
+        <div class="projects-actions reveal">
+          <a
+            class="projects-github-btn"
+            href="https://github.com/rajat-sahdev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+            <span>See all projects on GitHub</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10"/>
+              <path d="M7 17 17 7"/>
+            </svg>
+          </a>
+        </div>
       </section>
 
       <!-- 4. EXPERIENCE & SKILLS SECTION -->
@@ -2054,7 +2938,7 @@
             </div>
           </div>
 
-          <!-- Right Column: Skills & Certifications -->
+          <!-- Right Column: Skills -->
           <div class="right-column-stack">
             <!-- Card A: Skills -->
             <div class="glass-card glass-hover skills-card reveal">
@@ -2067,23 +2951,364 @@
                 <h3 class="card-heading">Skills</h3>
               </div>
 
-              <!-- Skill groups generated dynamically from SKILLS array in <script> -->
-              <div id="skills-list"></div>
-            </div>
+              <div id="skills-list">
+                <!-- Analysis -->
+                <div class="skill-group-box">
+                  <div class="skill-group-header">
+                    <svg width="16" height="16" class="skill-group-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 3v18h18"/>
+                      <path d="m19 9-5 5-4-4-3 3"/>
+                    </svg>
+                    <h4 class="skill-group-label">Analysis</h4>
+                  </div>
+                  <div class="skill-chips">
+                    <span class="skill-chip skill-chip-primary">Python</span>
+                    <span class="skill-chip skill-chip-primary">Pandas</span>
+                    <span class="skill-chip skill-chip-primary">NumPy</span>
+                    <!-- ADD NEW ANALYSIS SKILL HERE -->
+                  </div>
+                </div>
 
-            <!-- Card B: Certifications -->
-            <div class="glass-card glass-hover certs-card reveal">
-              <div class="card-heading-row">
-                <svg width="22" height="22" class="text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="8" r="6"/>
-                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
-                </svg>
-                <h3 class="card-heading">Certifications</h3>
+                <!-- Visualisation -->
+                <div class="skill-group-box">
+                  <div class="skill-group-header">
+                    <svg width="16" height="16" class="skill-group-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20V10"/>
+                      <path d="M18 20V4"/>
+                      <path d="M6 20v-4"/>
+                    </svg>
+                    <h4 class="skill-group-label">Visualisation</h4>
+                  </div>
+                  <div class="skill-chips">
+                    <span class="skill-chip skill-chip-primary">Power BI</span>
+                    <span class="skill-chip skill-chip-primary">Tableau</span>
+                    <span class="skill-chip skill-chip-primary">Matplotlib</span>
+                    <span class="skill-chip skill-chip-primary">Seaborn</span>
+                    <!-- ADD NEW VISUALISATION SKILL HERE -->
+                  </div>
+                </div>
+
+                <!-- Data & Spreadsheets -->
+                <div class="skill-group-box">
+                  <div class="skill-group-header">
+                    <svg width="16" height="16" class="skill-group-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                      <path d="M3 9h18"/>
+                      <path d="M3 15h18"/>
+                      <path d="M9 3v18"/>
+                    </svg>
+                    <h4 class="skill-group-label">Data &amp; Spreadsheets</h4>
+                  </div>
+                  <div class="skill-chips">
+                    <span class="skill-chip skill-chip-primary">SQL</span>
+                    <span class="skill-chip skill-chip-primary">Excel</span>
+                    <!-- ADD NEW DATA SKILL HERE -->
+                  </div>
+                </div>
+
+                <!-- Core Strengths -->
+                <div class="skill-group-box">
+                  <div class="skill-group-header">
+                    <svg width="16" height="16" class="skill-group-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <h4 class="skill-group-label">Core Strengths</h4>
+                  </div>
+                  <div class="skill-chips">
+                    <span class="skill-chip skill-chip-secondary">Leadership</span>
+                    <span class="skill-chip skill-chip-secondary">Communication</span>
+                    <span class="skill-chip skill-chip-secondary">Adaptability</span>
+                    <span class="skill-chip skill-chip-secondary">Collaboration</span>
+                    <span class="skill-chip skill-chip-secondary">Relationship Building</span>
+                    <!-- ADD NEW CORE STRENGTH HERE -->
+                  </div>
+                </div>
+
+                <!-- ADD NEW SKILL CATEGORY HERE -->
               </div>
-
-              <!-- Certifications generated dynamically from CERTIFICATIONS array in <script> -->
-              <ul class="cert-list" id="certifications-list"></ul>
             </div>
+          </div>
+        </div>
+
+        <!-- Card B: Certifications (Full Width, 3-Column Desktop / Stacked Mobile) -->
+        <div class="glass-card glass-hover certs-card reveal" id="certifications-card">
+          <div class="certs-card-header">
+            <div class="card-heading-row">
+              <svg width="22" height="22" class="text-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+              <h3 class="card-heading">Certifications</h3>
+            </div>
+          </div>
+
+          <div class="certs-groups" id="certifications-list">
+            <!-- Group 1: Data, Python & Analytics (5 items) -->
+            <div class="cert-group">
+              <h4 class="cert-group-heading">Data, Python &amp; Analytics</h4>
+              <ul class="cert-list">
+                <li>
+                  <a class="cert-item" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-primary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Data Analysis with Python and Pandas</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="cert-item" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-primary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">NumPy Essential Training: 1 Foundations of NumPy</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="cert-item" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-primary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Python Essential Training</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="cert-item" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-primary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Python for Data Science and Machine Learning Essential Training Part 1</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a class="cert-item" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-primary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Python for Data Science and Machine Learning Essential Training Part 2</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <!-- ADD NEW CERTIFICATION HERE -->
+              </ul>
+            </div>
+
+            <!-- Group 2: Excel & Google Sheets (5 items) -->
+            <div class="cert-group is-collapsed-mobile">
+              <h4 class="cert-group-heading">Excel &amp; Google Sheets</h4>
+              <ul class="cert-list">
+                <li class="cert-list-item is-collapsed-mobile">
+                  <div class="cert-item is-collapsed-mobile">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-secondary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Microsoft Excel with A.I Masterclass</span>
+                        <span class="cert-meta">Skill Course</span>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li class="cert-list-item is-collapsed-mobile">
+                  <a class="cert-item is-collapsed-mobile" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-secondary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Excel Essential Training (Microsoft 365)</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li class="cert-list-item is-collapsed-mobile">
+                  <a class="cert-item is-collapsed-mobile" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-secondary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Excel Advanced Formulas and Functions 2025</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li class="cert-list-item is-collapsed-mobile">
+                  <a class="cert-item is-collapsed-mobile" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-secondary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Google Sheets Essential Training</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li class="cert-list-item is-collapsed-mobile">
+                  <a class="cert-item is-collapsed-mobile" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-secondary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Google Sheets Advanced Formulas and Functions</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <!-- ADD NEW CERTIFICATION HERE -->
+              </ul>
+            </div>
+
+            <!-- Group 3: BI & Databases (3 items) -->
+            <div class="cert-group is-collapsed-mobile">
+              <h4 class="cert-group-heading">BI &amp; Databases</h4>
+              <ul class="cert-list">
+                <li class="cert-list-item is-collapsed-mobile">
+                  <a class="cert-item is-collapsed-mobile" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-tertiary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Tableau 2024.1: Essential Training</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li class="cert-list-item is-collapsed-mobile">
+                  <a class="cert-item is-collapsed-mobile" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-tertiary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">SQL Essential Training</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <li class="cert-list-item is-collapsed-mobile">
+                  <a class="cert-item is-collapsed-mobile" href="https://www.linkedin.com/in/rajatsahdev/details/certifications/" target="_blank" rel="noopener noreferrer">
+                    <div class="cert-left">
+                      <span class="chip-dot dot-tertiary" aria-hidden="true"></span>
+                      <div class="cert-body">
+                        <span class="cert-title">Power BI Essential Training</span>
+                        <span class="cert-meta">LinkedIn Learning</span>
+                      </div>
+                    </div>
+                    <div class="cert-right">
+                      <svg width="14" height="14" class="cert-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"/>
+                        <path d="M7 17 17 7"/>
+                      </svg>
+                    </div>
+                  </a>
+                </li>
+                <!-- ADD NEW CERTIFICATION HERE -->
+              </ul>
+            </div>
+
+            <!-- ADD NEW CERTIFICATION GROUP HERE -->
+          </div>
+
+          <div class="certs-actions">
+            <button
+              type="button"
+              class="certs-toggle-btn"
+              id="certs-toggle-btn"
+              aria-expanded="false"
+            >
+              Show all
+            </button>
+            <a
+              class="certs-linkedin-btn"
+              href="https://www.linkedin.com/in/rajatsahdev/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View all on LinkedIn</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+            </a>
           </div>
         </div>
       </section>
@@ -2094,6 +3319,13 @@
           <h2 class="section-title">Let's Connect</h2>
           <p class="contact-subtitle">
             Open to internships and opportunities in business and data analytics.
+          </p>
+          <p class="contact-location">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Phagwara, Punjab, India</span>
           </p>
 
           <div class="glass-card glass-card-lg contact-card">
@@ -2142,19 +3374,6 @@
                   <div class="contact-value">github.com/rajat-sahdev</div>
                 </div>
               </a>
-
-              <!-- Phone -->
-              <a class="contact-link contact-link-primary" href="tel:+917009444986">
-                <div class="contact-icon-box icon-box-primary" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                  </svg>
-                </div>
-                <div class="contact-meta">
-                  <div class="contact-label">Phone</div>
-                  <div class="contact-value">+91-7009444986</div>
-                </div>
-              </a>
             </div>
 
             <a class="btn-primary btn-send" href="mailto:rajatsahdev16@gmail.com">
@@ -2165,8 +3384,6 @@
               <span>Send an Email</span>
             </a>
           </div>
-
-          <p class="contact-copyright">&copy; 2026 Rajat Sahdev</p>
         </div>
       </section>
     </div>
@@ -2178,124 +3395,12 @@
       <div class="footer-tags">
         <span class="text-primary">Financial Modeling &amp; Strategy</span>
         <span class="footer-dot" aria-hidden="true"></span>
-        <span>Executive Analytics</span>
+        <span>Business Analysis &middot; Finance &middot; Data Storytelling</span>
       </div>
     </div>
   </footer>
 
   <script>
-    /* =========================================================================
-       PORTFOLIO CONTENT LISTS
-       Edit these lists to add, update, or remove projects, skills, and certs.
-       ========================================================================= */
-
-    // PROJECTS LIST
-    const PROJECTS = [
-      {
-        badge: "Exploratory Data Analysis (EDA) | Python",
-        title: "Diwali Sales Analysis",
-        description:
-          "End-to-end analysis of retail sales data covering cleaning, preprocessing, and visualisation of customer demographics, purchase behaviour, and sales trends.",
-        calloutLabel: "Key insight:",
-        calloutText:
-          "Female customers aged 26-35 and the states of Uttar Pradesh, Maharashtra, and Karnataka were the biggest contributors to sales.",
-        tools: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
-        buttonText: "View Project Details",
-        link: "#contact",
-        accent: "primary",
-        icon: "dataset",
-        calloutIcon: "lightbulb"
-      },
-      {
-        badge: "Exploratory Data Analysis (EDA) | Python",
-        title: "Telecom Customer Churn Analysis",
-        description:
-          "Analysis of 7,000+ telecom customers to uncover churn patterns. Identified key churn drivers: contract type, tenure, internet service, and value-added services, then proposed data-driven retention recommendations.",
-        calloutLabel: "Jupyter Notebook:",
-        calloutText:
-          "Documented in a structured, reproducible Jupyter Notebook environment with statistical breakdowns.",
-        tools: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter"],
-        buttonText: "View Project Details",
-        link: "#contact",
-        accent: "secondary",
-        icon: "hub",
-        calloutIcon: "terminal"
-      }
-      // ADD NEW PROJECT HERE
-      // {
-      //   badge: "Category | Tool",
-      //   title: "Project Title",
-      //   description: "Short description of the analysis and outcomes.",
-      //   calloutLabel: "Key insight:",
-      //   calloutText: "Highlight finding or methodology note.",
-      //   tools: ["Python", "SQL"],
-      //   buttonText: "View Project Details",
-      //   link: "#contact",
-      //   accent: "primary", // "primary" or "secondary"
-      //   icon: "dataset",   // "dataset" or "hub"
-      //   calloutIcon: "lightbulb" // "lightbulb" or "terminal"
-      // }
-    ];
-
-    // SKILLS LIST
-    const SKILLS = [
-      {
-        category: "Tools & Analytics Stack",
-        variant: "primary",
-        items: [
-          "MS Excel",
-          "Python",
-          "Power BI",
-          "SQL",
-          "Tableau"
-          // ADD NEW TOOL SKILL HERE
-        ]
-      },
-      {
-        category: "Core Strengths",
-        variant: "secondary",
-        items: [
-          "Leadership",
-          "Communication",
-          "Adaptability",
-          "Collaboration",
-          "Relationship Building"
-          // ADD NEW CORE STRENGTH HERE
-        ]
-      }
-      // ADD NEW SKILL CATEGORY HERE
-    ];
-
-    // CERTIFICATIONS LIST
-    const CERTIFICATIONS = [
-      {
-        title: "Tableau 2024.1 Essential Training",
-        date: "Oct 2026",
-        dot: "tertiary"
-      },
-      {
-        title: "SQL Essential Training",
-        date: "Nov 2026",
-        dot: "primary"
-      },
-      {
-        title: "Power BI Essential Training",
-        date: "Nov 2026",
-        dot: "secondary"
-      },
-      {
-        title: "Microsoft Excel with A.I Masterclass, Skill Course",
-        date: "Apr 2026",
-        dot: "tertiary"
-      }
-      // ADD NEW CERTIFICATION HERE
-      // {
-      //   title: "Certification Name",
-      //   date: "Month Year",
-      //   dot: "primary" // "primary", "secondary", or "tertiary"
-      // }
-    ];
-
     /* =========================================================================
        THEME MANAGEMENT (System Preference + localStorage Persistence)
        ========================================================================= */
@@ -2382,235 +3487,19 @@
     })();
 
     /* =========================================================================
-       INLINE SVG ICONS & DYNAMIC CARD RENDERING
-       ========================================================================= */
-    const SVG_NS = "http://www.w3.org/2000/svg";
-
-    function createSvgIcon(name, className, size) {
-      const svg = document.createElementNS(SVG_NS, "svg");
-      svg.setAttribute("width", String(size || 20));
-      svg.setAttribute("height", String(size || 20));
-      svg.setAttribute("viewBox", "0 0 24 24");
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "2");
-      svg.setAttribute("stroke-linecap", "round");
-      svg.setAttribute("stroke-linejoin", "round");
-      svg.setAttribute("aria-hidden", "true");
-      if (className) svg.setAttribute("class", className);
-
-      const shapes = {
-        dataset: [
-          ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "2" }],
-          ["path", { d: "M3 9h18" }],
-          ["path", { d: "M3 15h18" }],
-          ["path", { d: "M9 3v18" }]
-        ],
-        hub: [
-          ["circle", { cx: "12", cy: "12", r: "3" }],
-          ["circle", { cx: "19", cy: "5", r: "2" }],
-          ["circle", { cx: "5", cy: "19", r: "2" }],
-          ["circle", { cx: "5", cy: "5", r: "2" }],
-          ["circle", { cx: "19", cy: "19", r: "2" }],
-          ["path", { d: "M14.12 9.88 17.5 6.5" }],
-          ["path", { d: "m6.5 17.5 3.38-3.38" }],
-          ["path", { d: "M9.88 9.88 6.5 6.5" }],
-          ["path", { d: "m17.5 17.5-3.38-3.38" }]
-        ],
-        lightbulb: [
-          ["path", { d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" }],
-          ["path", { d: "M9 18h6" }],
-          ["path", { d: "M10 22h4" }]
-        ],
-        terminal: [
-          ["polyline", { points: "4 17 10 11 4 5" }],
-          ["line", { x1: "12", x2: "20", y1: "19", y2: "19" }]
-        ],
-        arrow_forward: [
-          ["path", { d: "M5 12h14" }],
-          ["path", { d: "m12 5 7 7-7 7" }]
-        ]
-      };
-
-      const elements = shapes[name] || shapes.dataset;
-      elements.forEach(([tag, attrs]) => {
-        const el = document.createElementNS(SVG_NS, tag);
-        Object.keys(attrs).forEach((key) => el.setAttribute(key, attrs[key]));
-        svg.appendChild(el);
-      });
-
-      return svg;
-    }
-
-    function renderProjects() {
-      const container = document.getElementById("projects-grid");
-      if (!container) return;
-
-      PROJECTS.forEach((project) => {
-        const isSecondary = project.accent === "secondary";
-        const accentClass = isSecondary ? "text-secondary" : "text-primary";
-
-        const card = document.createElement("article");
-        card.className =
-          "glass-card project-card reveal " +
-          (isSecondary ? "glass-hover-secondary" : "glass-hover");
-
-        const bodyWrap = document.createElement("div");
-
-        // Badge + Icon Row
-        const topRow = document.createElement("div");
-        topRow.className = "project-top-row";
-
-        const badge = document.createElement("span");
-        badge.className =
-          "project-badge " +
-          (isSecondary ? "project-badge-secondary" : "project-badge-primary");
-        badge.textContent = project.badge;
-
-        topRow.appendChild(badge);
-        topRow.appendChild(createSvgIcon(project.icon, "project-icon", 20));
-        bodyWrap.appendChild(topRow);
-
-        // Title
-        const title = document.createElement("h3");
-        title.className = "project-title";
-        title.textContent = project.title;
-        bodyWrap.appendChild(title);
-
-        // Description
-        const desc = document.createElement("p");
-        desc.className = "project-desc";
-        desc.textContent = project.description;
-        bodyWrap.appendChild(desc);
-
-        // Callout Box
-        const callout = document.createElement("div");
-        callout.className =
-          "callout-box" + (isSecondary ? " callout-box-secondary" : "");
-
-        const calloutInner = document.createElement("div");
-        calloutInner.className = "callout-inner";
-        calloutInner.appendChild(
-          createSvgIcon(project.calloutIcon, "callout-icon " + accentClass, 20)
-        );
-
-        const calloutP = document.createElement("p");
-        calloutP.className = "callout-text";
-
-        const strong = document.createElement("strong");
-        strong.className = "callout-label " + accentClass;
-        strong.textContent = project.calloutLabel + " ";
-
-        calloutP.appendChild(strong);
-        calloutP.appendChild(document.createTextNode(project.calloutText));
-        calloutInner.appendChild(calloutP);
-        callout.appendChild(calloutInner);
-        bodyWrap.appendChild(callout);
-
-        // Tool Chips
-        const chipsWrap = document.createElement("div");
-        chipsWrap.className = "tool-chips";
-        project.tools.forEach((tool) => {
-          const chip = document.createElement("span");
-          chip.className = "tool-chip";
-          chip.textContent = tool;
-          chipsWrap.appendChild(chip);
-        });
-        bodyWrap.appendChild(chipsWrap);
-
-        // Action Button
-        const btn = document.createElement("a");
-        btn.className = "project-btn " + accentClass;
-        btn.href = project.link || "#contact";
-
-        const btnLabel = document.createElement("span");
-        btnLabel.textContent = project.buttonText || "View Project Details";
-        btn.appendChild(btnLabel);
-        btn.appendChild(createSvgIcon("arrow_forward", accentClass, 18));
-
-        card.appendChild(bodyWrap);
-        card.appendChild(btn);
-        container.appendChild(card);
-      });
-    }
-
-    function renderSkills() {
-      const container = document.getElementById("skills-list");
-      if (!container) return;
-
-      SKILLS.forEach((group) => {
-        const groupEl = document.createElement("div");
-        groupEl.className = "skill-group";
-
-        const heading = document.createElement("h4");
-        heading.className = "skill-group-label";
-        heading.textContent = group.category;
-        groupEl.appendChild(heading);
-
-        const chipsWrap = document.createElement("div");
-        chipsWrap.className = "skill-chips";
-
-        const chipVariant =
-          group.variant === "secondary"
-            ? "skill-chip-secondary"
-            : "skill-chip-primary";
-
-        group.items.forEach((skill) => {
-          const chip = document.createElement("span");
-          chip.className = "skill-chip " + chipVariant;
-          chip.textContent = skill;
-          chipsWrap.appendChild(chip);
-        });
-
-        groupEl.appendChild(chipsWrap);
-        container.appendChild(groupEl);
-      });
-    }
-
-    function renderCertifications() {
-      const container = document.getElementById("certifications-list");
-      if (!container) return;
-
-      CERTIFICATIONS.forEach((cert) => {
-        const li = document.createElement("li");
-        li.className = "cert-item";
-
-        const left = document.createElement("div");
-        left.className = "cert-left";
-
-        const dot = document.createElement("span");
-        const dotClass =
-          cert.dot === "primary"
-            ? "dot-primary"
-            : cert.dot === "secondary"
-            ? "dot-secondary"
-            : "dot-tertiary";
-        dot.className = "chip-dot " + dotClass;
-        dot.setAttribute("aria-hidden", "true");
-
-        const title = document.createElement("span");
-        title.textContent = cert.title;
-
-        left.appendChild(dot);
-        left.appendChild(title);
-
-        const date = document.createElement("span");
-        date.className = "cert-date";
-        date.textContent = cert.date;
-
-        li.appendChild(left);
-        li.appendChild(date);
-        container.appendChild(li);
-      });
-    }
-
-    /* =========================================================================
-       SMOOTH SCROLLING, ACTIVE NAV TRACKING & SCROLL FADE-IN
+       MOBILE CERTIFICATIONS TOGGLE, SMOOTH SCROLL, ACTIVE NAV, REVEAL & COUNT-UP
        ========================================================================= */
     document.addEventListener("DOMContentLoaded", () => {
-      renderProjects();
-      renderSkills();
-      renderCertifications();
+      // Mobile "Show all" certifications toggle
+      const certsCard = document.getElementById("certifications-card");
+      const certsToggleBtn = document.getElementById("certs-toggle-btn");
+      if (certsCard && certsToggleBtn) {
+        certsToggleBtn.addEventListener("click", () => {
+          const expanded = certsCard.classList.toggle("certs-expanded");
+          certsToggleBtn.setAttribute("aria-expanded", String(expanded));
+          certsToggleBtn.textContent = expanded ? "Show less" : "Show all";
+        });
+      }
 
       // Smooth scroll for all in-page anchor links
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -2663,8 +3552,12 @@
       updateActiveNav();
 
       // Fade-in on scroll using IntersectionObserver
+      const prefersReducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
       const revealItems = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -2683,6 +3576,69 @@
         revealItems.forEach((item) => observer.observe(item));
       } else {
         revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+
+      // Animated count-up on stat numbers when scrolled into view
+      const statCounters = document.querySelectorAll("[data-count-target]");
+
+      function formatStatValue(value, useComma, suffix) {
+        const numberText = useComma ? value.toLocaleString("en-US") : String(value);
+        return numberText + (suffix || "");
+      }
+
+      function animateStatCounter(el) {
+        if (el.dataset.countAnimated === "true") return;
+        el.dataset.countAnimated = "true";
+
+        const target = parseInt(el.dataset.countTarget || "0", 10);
+        const useComma = el.dataset.countComma === "true";
+        const suffix = el.dataset.countSuffix || "";
+
+        if (prefersReducedMotion || isNaN(target)) {
+          el.textContent = formatStatValue(target, useComma, suffix);
+          return;
+        }
+
+        const duration = target > 100 ? 1100 : 700;
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(eased * target);
+          el.textContent = formatStatValue(current, useComma, suffix);
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = formatStatValue(target, useComma, suffix);
+          }
+        }
+
+        el.textContent = formatStatValue(0, useComma, suffix);
+        requestAnimationFrame(step);
+      }
+
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const countObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateStatCounter(entry.target);
+                countObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.25,
+            rootMargin: "0px 0px -24px 0px"
+          }
+        );
+
+        statCounters.forEach((counter) => countObserver.observe(counter));
+      } else {
+        statCounters.forEach((counter) => animateStatCounter(counter));
       }
     });
   </script>

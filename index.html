@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rajat Sahdev | Aspiring Business &amp; Data Analyst</title>
-  <meta name="description" content="Rajat Sahdev — MBA Candidate | Business Analysis &amp; Finance. Turning data into decisions. I bridge the gap between raw data and the decisions that grow a business." />
-  <meta property="og:title" content="Rajat Sahdev | Aspiring Business &amp; Data Analyst" />
-  <meta property="og:description" content="Rajat Sahdev — MBA Candidate | Business Analysis &amp; Finance. Turning data into decisions. I bridge the gap between raw data and the decisions that grow a business." />
+  <title>Rajat Sahdev | Aspiring Business, Data &amp; Financial Analyst</title>
+  <meta name="description" content="Rajat Sahdev — MBA Candidate | Business Analytics &amp; Finance. Aspiring Business, Data &amp; Financial Analyst bridging raw data, financial metrics, and clear business decisions." />
+  <meta property="og:title" content="Rajat Sahdev | Aspiring Business, Data &amp; Financial Analyst" />
+  <meta property="og:description" content="Rajat Sahdev — MBA Candidate | Business Analytics &amp; Finance. Aspiring Business, Data &amp; Financial Analyst bridging raw data, financial metrics, and clear business decisions." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://rajat-sahdev.github.io/preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -278,6 +278,9 @@
     html.theme-ready .workflow-card,
     html.theme-ready .workflow-step,
     html.theme-ready .skill-group-box,
+    html.theme-ready .research-card,
+    html.theme-ready .roadmap-card,
+    html.theme-ready .roadmap-item,
     html.theme-ready .site-footer {
       transition:
         background-color 0.3s ease,
@@ -610,6 +613,7 @@
       }
       .journey-node,
       .workflow-step,
+      .roadmap-item,
       .project-btn,
       .project-btn-arrow,
       .projects-github-btn,
@@ -1939,6 +1943,129 @@
     }
 
     /* =========================================================================
+       3.5 RESEARCH & ACADEMIC LEADERSHIP SECTION
+       ========================================================================= */
+    .research-card {
+      padding: 1.75rem;
+    }
+
+    .research-role {
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .research-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .research-footer .project-btn {
+      width: auto;
+      min-width: 240px;
+    }
+
+    /* Experience Callout */
+    .exp-callout {
+      margin-top: 1.5rem;
+      margin-bottom: 0;
+    }
+
+    /* =========================================================================
+       4.5 PORTFOLIO ROADMAP & AREAS FOR IMPROVEMENT
+       ========================================================================= */
+    .roadmap-card {
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .roadmap-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .roadmap-header .card-heading-row {
+      margin-bottom: 0;
+    }
+
+    .roadmap-timeframe-badge {
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .roadmap-item {
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: var(--surface-item);
+      border: 1px solid var(--surface-item-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .roadmap-item:hover {
+      transform: translateY(-2px);
+      background: var(--surface-subtle-hover);
+      border-color: var(--glass-border-hover);
+    }
+
+    .roadmap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .roadmap-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .roadmap-phase {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .roadmap-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .roadmap-desc {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--body);
+    }
+
+    /* =========================================================================
        5. CONTACT SECTION
        ========================================================================= */
     .contact-section {
@@ -2073,6 +2200,14 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
     }
 
     .btn-send {
@@ -2278,8 +2413,13 @@
       }
 
       .skills-card,
-      .certs-card {
+      .certs-card,
+      .roadmap-card {
         padding: 1.75rem;
+      }
+
+      .research-card {
+        padding: 2rem;
       }
 
       .projects-grid {
@@ -2325,7 +2465,8 @@
         grid-column: span 6;
       }
 
-      .certs-groups {
+      .certs-groups,
+      .roadmap-grid {
         grid-template-columns: repeat(3, 1fr);
         align-items: stretch;
       }
@@ -2365,6 +2506,7 @@
         <a class="nav-link active" aria-current="page" data-path="home" href="#home">Home</a>
         <a class="nav-link" data-path="about" href="#about">About</a>
         <a class="nav-link" data-path="projects" href="#projects">Projects</a>
+        <a class="nav-link" data-path="research" href="#research">Research</a>
         <a class="nav-link" data-path="experience" href="#experience">Experience</a>
         <a class="nav-link" data-path="contact" href="#contact">Contact</a>
       </nav>
@@ -2414,13 +2556,13 @@
           <div class="hero-left">
             <div class="status-pill">
               <span class="status-dot" aria-hidden="true"></span>
-              <span class="status-pill-text">MBA Candidate | Business Analysis &amp; Finance</span>
+              <span class="status-pill-text">MBA Candidate | Business Analytics &amp; Finance</span>
             </div>
 
             <h1 class="hero-title">Turning data into decisions.</h1>
 
             <p class="hero-subtitle">
-              I bridge the gap between raw data and the decisions that grow a business.
+              Aspiring Business, Data &amp; Financial Analyst bridging raw data, financial metrics, and the decisions that grow a business.
             </p>
 
             <div class="cta-row">
@@ -2430,6 +2572,16 @@
                   <path d="M12 5v14"/>
                   <path d="m19 12-7 7-7-7"/>
                 </svg>
+              </a>
+              <a class="btn-secondary" href="/assets/aistudio/Resume_c650521e.pdf" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" x2="8" y1="13" y2="13"/>
+                  <line x1="16" x2="8" y1="17" y2="17"/>
+                  <line x1="10" x2="8" y1="9" y2="9"/>
+                </svg>
+                <span>View Resume</span>
               </a>
               <a class="btn-secondary" href="#contact">
                 <span>Contact Me</span>
@@ -2458,7 +2610,7 @@
 
               <div class="profile-info">
                 <h3 class="profile-name">Rajat Sahdev</h3>
-                <p class="profile-role">Aspiring Business &amp; Data Analyst</p>
+                <p class="profile-role">Aspiring Business, Data &amp; Financial Analyst</p>
               </div>
 
               <div class="hero-chips">
@@ -2498,11 +2650,13 @@
         <div class="glass-card bio-card reveal">
           <p class="bio-text">
             I'm a first-year MBA student at Lovely Professional University,
-            Phagwara, focusing on Business Analysis and Finance. Before business
+            Phagwara, focusing on Business Analytics and Finance, and an
+            aspiring Business, Data &amp; Financial Analyst. Before business
             school, I spent close to two years as a Stereo Paint Artist at DNEG,
-            delivering pixel-accurate work under tight client deadlines. That
-            experience built the attention to detail and discipline I now bring to
-            analysing data and solving business problems.
+            Mohali, delivering pixel-accurate work under tight client deadlines.
+            That experience built the attention to detail and pipeline
+            discipline I now bring to analysing data, evaluating financial
+            performance, and solving business problems.
           </p>
         </div>
 
@@ -2562,14 +2716,14 @@
                 <h4 class="timeline-title">MBA, Lovely Professional University, Phagwara</h4>
                 <span class="timeline-date text-primary">Since Aug 2026</span>
               </div>
-              <p class="timeline-sub">Focus in Business Analysis &amp; Finance</p>
+              <p class="timeline-sub">Focus in Business Analytics &amp; Finance</p>
             </div>
 
             <div class="timeline-item">
               <span class="timeline-dot timeline-dot-secondary" aria-hidden="true"></span>
               <div class="timeline-header">
                 <h4 class="timeline-title">B.Sc. (Multimedia), GNA University, Phagwara</h4>
-                <span class="timeline-date text-secondary">2019 - 2022</span>
+                <span class="timeline-date text-secondary">Jul 2019 - Sep 2022</span>
               </div>
               <p class="timeline-sub">Graduated with First Class distinction (81.3%)</p>
             </div>
@@ -2756,7 +2910,7 @@
           <article class="glass-card project-card reveal glass-hover">
             <div>
               <div class="project-top-row">
-                <span class="project-badge project-badge-primary">Exploratory Data Analysis (EDA) | Python</span>
+                <span class="project-badge project-badge-primary">Exploratory Data Analysis (EDA) | Python · Jul 2026</span>
                 <svg width="20" height="20" class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="2"/>
                   <path d="M3 9h18"/>
@@ -2805,7 +2959,7 @@
           <article class="glass-card project-card reveal glass-hover-secondary">
             <div>
               <div class="project-top-row">
-                <span class="project-badge project-badge-secondary">Exploratory Data Analysis (EDA) | Python</span>
+                <span class="project-badge project-badge-secondary">Exploratory Data Analysis (EDA) | Python · Jul 2026</span>
                 <svg width="20" height="20" class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="3"/>
                   <circle cx="19" cy="5" r="2"/>
@@ -2825,10 +2979,11 @@
               <div class="callout-box callout-box-secondary">
                 <div class="callout-inner">
                   <svg width="20" height="20" class="callout-icon text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="4 17 10 11 4 5"/>
-                    <line x1="12" x2="20" y1="19" y2="19"/>
+                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                    <path d="M9 18h6"/>
+                    <path d="M10 22h4"/>
                   </svg>
-                  <p class="callout-text"><strong class="callout-label text-secondary">Jupyter Notebook: </strong>Documented in a structured, reproducible Jupyter Notebook environment with statistical breakdowns.</p>
+                  <p class="callout-text"><strong class="callout-label text-secondary">Key insight &amp; outcome: </strong>Month-to-month contracts, short tenure, fiber-optic service, and limited value-added support were the primary churn drivers—informing targeted contract-upgrade incentives and onboarding retention strategies.</p>
                 </div>
               </div>
               <div class="tool-chips">
@@ -2878,6 +3033,72 @@
         </div>
       </section>
 
+      <!-- 3.5 RESEARCH & ACADEMIC LEADERSHIP SECTION -->
+      <section class="content-section" id="research">
+        <div class="section-header reveal">
+          <span class="section-badge badge-primary">Academic Leadership</span>
+          <h2 class="section-title">Research &amp; Academic Leadership</h2>
+          <p class="section-subtitle">
+            Applied corporate finance research evaluating capital structure, cost of capital, and peer benchmarks.
+          </p>
+        </div>
+
+        <article class="glass-card research-card reveal glass-hover">
+          <div class="project-top-row">
+            <span class="project-badge project-badge-primary">Corporate Finance 360&deg; | Completed Sep 2026</span>
+            <svg width="20" height="20" class="project-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" x2="8" y1="13" y2="13"/>
+              <line x1="16" x2="8" y1="17" y2="17"/>
+              <line x1="10" x2="8" y1="9" y2="9"/>
+            </svg>
+          </div>
+
+          <h3 class="project-title">Larsen &amp; Toubro Limited: Cost of Debt Analysis</h3>
+          <p class="research-role">Role: Financial Research Analyst &middot; MBA Candidate, Lovely Professional University</p>
+          <p class="project-desc">
+            Conducted a 5-year standalone financial analysis of Larsen &amp; Toubro Limited (FY2021&ndash;22 to FY2025&ndash;26), evaluating borrowing mix, debt-servicing efficiency, and long-term capital structure sustainability.
+          </p>
+
+          <div class="callout-box">
+            <div class="callout-inner">
+              <svg width="20" height="20" class="callout-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"/>
+                <path d="m19 9-5 5-4-4-3 3"/>
+              </svg>
+              <p class="callout-text">
+                <strong class="callout-label text-primary">Methodology &amp; Peer Benchmarking: </strong>Computed pre-tax and after-tax cost of debt, estimated cost of equity using CAPM, derived overall WACC, and benchmarked capital structure ratios against infrastructure peers KEC International &amp; Kalpataru Projects International.
+              </p>
+            </div>
+          </div>
+
+          <div class="research-footer">
+            <div class="tool-chips" style="margin-bottom: 0;">
+              <span class="tool-chip">Cost of Debt</span>
+              <span class="tool-chip">WACC</span>
+              <span class="tool-chip">CAPM</span>
+              <span class="tool-chip">Peer Benchmarking</span>
+              <span class="tool-chip">MS Excel</span>
+            </div>
+
+            <a class="project-btn text-primary" href="/assets/aistudio/FINM_CA1_6ba77b7b.pdf" target="_blank" rel="noopener">
+              <span class="project-btn-label">
+                <svg width="16" height="16" class="text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span>View Research Report</span>
+              </span>
+              <svg width="18" height="18" class="project-btn-arrow text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"/>
+                <path d="M7 17 17 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </section>
+
       <!-- 4. EXPERIENCE & SKILLS SECTION -->
       <section class="content-section" id="experience">
         <div class="section-header reveal">
@@ -2894,7 +3115,7 @@
             </div>
 
             <h3 class="exp-role">Stereo Paint Artist</h3>
-            <h4 class="exp-company">DNEG</h4>
+            <h4 class="exp-company">DNEG, Mohali</h4>
 
             <ul class="exp-bullets">
               <li class="exp-bullet">
@@ -2924,17 +3145,22 @@
                 </svg>
                 <span>
                   Used Nuke and Silhouette for camera projection, 2D tracking, and
-                  precision paint, delivering on deadline.
+                  precision paint inside high-precision VFX pipelines under strict
+                  client deadlines.
                 </span>
               </li>
             </ul>
 
-            <div class="exp-footer">
-              <svg width="22" height="22" class="text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
-              <p>Rigorous high-stakes production environment demanding 100% precision.</p>
+            <div class="callout-box exp-callout">
+              <div class="callout-inner">
+                <svg width="20" height="20" class="callout-icon text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+                <p class="callout-text">
+                  <strong class="callout-label text-primary">Key Learnings &amp; Transferable Impact: </strong>Operating inside structured VFX pipelines built rigorous multi-stage quality checking, disciplined documentation, and reliable delivery under tight client deadlines—habits that transfer directly to data validation, financial model accuracy, and business reporting.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -3000,8 +3226,9 @@
                     <h4 class="skill-group-label">Data &amp; Spreadsheets</h4>
                   </div>
                   <div class="skill-chips">
-                    <span class="skill-chip skill-chip-primary">SQL</span>
-                    <span class="skill-chip skill-chip-primary">Excel</span>
+                    <span class="skill-chip skill-chip-primary">MS Excel</span>
+                    <span class="skill-chip skill-chip-primary">Google Sheets</span>
+                    <span class="skill-chip skill-chip-primary">SQL (MySQL)</span>
                     <!-- ADD NEW DATA SKILL HERE -->
                   </div>
                 </div>
@@ -3311,6 +3538,55 @@
             </a>
           </div>
         </div>
+
+        <!-- Card C: Portfolio Roadmap & Areas for Improvement -->
+        <div class="glass-card glass-hover roadmap-card reveal" id="roadmap">
+          <div class="roadmap-header">
+            <div class="card-heading-row">
+              <svg width="22" height="22" class="text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <h3 class="card-heading">Portfolio Roadmap &amp; Areas for Improvement</h3>
+            </div>
+            <span class="roadmap-timeframe-badge">CDP Alignment &middot; Jan &ndash; Jun 2027</span>
+          </div>
+
+          <div class="roadmap-grid">
+            <div class="roadmap-item">
+              <div class="roadmap-top">
+                <span class="roadmap-num">01</span>
+                <span class="roadmap-phase">Jan &ndash; Feb 2027</span>
+              </div>
+              <h4 class="roadmap-title">Intermediate SQL &amp; Interactive BI Dashboards</h4>
+              <p class="roadmap-desc">
+                Progress from foundational certifications to intermediate SQL (MySQL) querying and publish interactive Power BI and Tableau dashboards built on business KPIs.
+              </p>
+            </div>
+
+            <div class="roadmap-item">
+              <div class="roadmap-top">
+                <span class="roadmap-num">02</span>
+                <span class="roadmap-phase">Feb &ndash; Mar 2027</span>
+              </div>
+              <h4 class="roadmap-title">Excel-Based Financial Modeling</h4>
+              <p class="roadmap-desc">
+                Build structured Excel financial models—spanning forecasting, valuation, and capital budgeting—to strengthen my secondary Financial Analyst track.
+              </p>
+            </div>
+
+            <div class="roadmap-item">
+              <div class="roadmap-top">
+                <span class="roadmap-num">03</span>
+                <span class="roadmap-phase">Apr &ndash; Jun 2027</span>
+              </div>
+              <h4 class="roadmap-title">Summer 2027 Internship &amp; Industry Cases</h4>
+              <p class="roadmap-desc">
+                Secure a Summer 2027 internship targeting organizations such as Kantar, Angel One, or NielsenIQ across IT &amp; Analytics, BFSI, and FMCG, and add applied industry case studies.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 5. CONTACT SECTION -->
@@ -3318,7 +3594,7 @@
         <div class="contact-inner reveal">
           <h2 class="section-title">Let's Connect</h2>
           <p class="contact-subtitle">
-            Open to internships and opportunities in business and data analytics.
+            Open to Summer 2027 internships and opportunities in business, data, and financial analytics.
           </p>
           <p class="contact-location">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3345,7 +3621,7 @@
               </a>
 
               <!-- LinkedIn -->
-              <a class="contact-link contact-link-secondary" href="https://linkedin.com/in/rajatsahdev" rel="noopener noreferrer" target="_blank">
+              <a class="contact-link contact-link-secondary" href="https://www.linkedin.com/in/rajatsahdev/" rel="noopener noreferrer" target="_blank">
                 <div class="contact-icon-box icon-box-secondary" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"/>
@@ -3376,13 +3652,25 @@
               </a>
             </div>
 
-            <a class="btn-primary btn-send" href="mailto:rajatsahdev16@gmail.com">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m22 2-7 20-4-9-9-4Z"/>
-                <path d="M22 2 11 13"/>
-              </svg>
-              <span>Send an Email</span>
-            </a>
+            <div class="contact-actions">
+              <a class="btn-primary btn-send" href="mailto:rajatsahdev16@gmail.com">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"/>
+                  <path d="M22 2 11 13"/>
+                </svg>
+                <span>Send an Email</span>
+              </a>
+              <a class="btn-secondary btn-send" href="/assets/aistudio/Resume_c650521e.pdf" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" x2="8" y1="13" y2="13"/>
+                  <line x1="16" x2="8" y1="17" y2="17"/>
+                  <line x1="10" x2="8" y1="9" y2="9"/>
+                </svg>
+                <span>View Resume</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -3395,7 +3683,7 @@
       <div class="footer-tags">
         <span class="text-primary">Financial Modeling &amp; Strategy</span>
         <span class="footer-dot" aria-hidden="true"></span>
-        <span>Business Analysis &middot; Finance &middot; Data Storytelling</span>
+        <span>Business Analytics &middot; Finance &middot; Data Storytelling</span>
       </div>
     </div>
   </footer>
